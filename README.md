@@ -1,6 +1,6 @@
 Emblade Core Integration/Staging Tree
 
-https://emblade-coin.com
+https://emblade.shop
 
 Emblade is a decentralized digital currency forked from Bitcoin, designed to offer enhanced features and capabilities specific to the emblade market. Built upon the solid foundation of the Bitcoin protocol, Emblade aims to provide a secure, efficient, and transparent means of transacting within the emblade ecosystem.
 
