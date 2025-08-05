@@ -4,43 +4,43 @@ Test Shell for Interactive Environments
 This document describes how to use the `TestShell` submodule in the functional
 test suite.
 
-The `TestShell` submodule extends the `BlockleTestFramework` functionality to
+The `TestShell` submodule extends the `EmbladeTestFramework` functionality to
 external interactive environments for prototyping and educational purposes. Just
-like `BlockleTestFramework`, the `TestShell` allows the user to:
+like `EmbladeTestFramework`, the `TestShell` allows the user to:
 
-* Manage regtest blockled subprocesses.
-* Access RPC interfaces of the underlying blockled instances.
+* Manage regtest embladed subprocesses.
+* Access RPC interfaces of the underlying embladed instances.
 * Log events to the functional test logging utility.
 
 The `TestShell` can be useful in interactive environments where it is necessary
-to extend the object lifetime of the underlying `BlockleTestFramework` between
+to extend the object lifetime of the underlying `EmbladeTestFramework` between
 user inputs. Such environments include the Python3 command line interpreter or
 [Jupyter](https://jupyter.org/) notebooks running a Python3 kernel.
 
 ## 1. Requirements
 
 * Python3
-* `blockled` built in the same repository as the `TestShell`.
+* `embladed` built in the same repository as the `TestShell`.
 
-## 2. Importing `TestShell` from the Blockle Core repository
+## 2. Importing `TestShell` from the Emblade Core repository
 
-We can import the `TestShell` by adding the path of the Blockle Core
+We can import the `TestShell` by adding the path of the Emblade Core
 `test_framework` module to the beginning of the PATH variable, and then
 importing the `TestShell` class from the `test_shell` sub-package.
 
 ```
 >>> import sys
->>> sys.path.insert(0, "/path/to/blockle/test/functional")
+>>> sys.path.insert(0, "/path/to/emblade/test/functional")
 >>> from test_framework.test_shell import TestShell
 ```
 
-The following `TestShell` methods manage the lifetime of the underlying blockled
+The following `TestShell` methods manage the lifetime of the underlying embladed
 processes and logging utilities.
 
 * `TestShell.setup()`
 * `TestShell.shutdown()`
 
-The `TestShell` inherits all `BlockleTestFramework` members and methods, such
+The `TestShell` inherits all `EmbladeTestFramework` members and methods, such
 as:
 * `TestShell.nodes[index].rpc_method()`
 * `TestShell.log.info("Custom log message")`
@@ -52,16 +52,16 @@ The following sections demonstrate how to initialize, run, and shut down a
 
 ```
 >>> test = TestShell().setup(num_nodes=2, setup_clean_chain=True)
-20XX-XX-XXTXX:XX:XX.XXXXXXX TestFramework (INFO): Initializing test directory /path/to/blockle_func_test_XXXXXXX
+20XX-XX-XXTXX:XX:XX.XXXXXXX TestFramework (INFO): Initializing test directory /path/to/emblade_func_test_XXXXXXX
 ```
 The `TestShell` forwards all functional test parameters of the parent
-`BlockleTestFramework` object. The full set of argument keywords which can be
+`EmbladeTestFramework` object. The full set of argument keywords which can be
 used to initialize the `TestShell` can be found in [section
 #6](#custom-testshell-parameters) of this document.
 
 **Note: Running multiple instances of `TestShell` is not allowed.** Running a
 single process also ensures that logging remains consolidated in the same
-temporary folder. If you need more blockled nodes than set by default (1),
+temporary folder. If you need more embladed nodes than set by default (1),
 simply increase the `num_nodes` parameter during setup.
 
 ```
@@ -71,12 +71,12 @@ TestShell is already running!
 
 ## 4. Interacting with the `TestShell`
 
-Unlike the `BlockleTestFramework` class, the `TestShell` keeps the underlying
-Blockled subprocesses (nodes) and logging utilities running until the user
+Unlike the `EmbladeTestFramework` class, the `TestShell` keeps the underlying
+Embladed subprocesses (nodes) and logging utilities running until the user
 explicitly shuts down the `TestShell` object.
 
-During the time between the `setup` and `shutdown` calls, all `blockled` node
-processes and `BlockleTestFramework` convenience methods can be accessed
+During the time between the `setup` and `shutdown` calls, all `embladed` node
+processes and `EmbladeTestFramework` convenience methods can be accessed
 interactively.
 
 **Example: Mining a regtest chain**
@@ -126,18 +126,18 @@ test-framework**. Modules such as
 [key.py](../test/functional/test_framework/key.py),
 [script.py](../test/functional/test_framework/script.py) and
 [messages.py](../test/functional/test_framework/messages.py) are particularly
-useful in constructing objects which can be passed to the blockled nodes managed
+useful in constructing objects which can be passed to the embladed nodes managed
 by a running `TestShell` object.
 
 ## 5. Shutting the `TestShell` down
 
-Shutting down the `TestShell` will safely tear down all running blockled
+Shutting down the `TestShell` will safely tear down all running embladed
 instances and remove all temporary data and logging directories.
 
 ```
 >>> test.shutdown()
 20XX-XX-XXTXX:XX:XX.XXXXXXX TestFramework (INFO): Stopping nodes
-20XX-XX-XXTXX:XX:XX.XXXXXXX TestFramework (INFO): Cleaning up /path/to/blockle_func_test_XXXXXXX on exit
+20XX-XX-XXTXX:XX:XX.XXXXXXX TestFramework (INFO): Cleaning up /path/to/emblade_func_test_XXXXXXX on exit
 20XX-XX-XXTXX:XX:XX.XXXXXXX TestFramework (INFO): Tests successful
 ```
 To prevent the logs from being removed after a shutdown, simply set the
@@ -146,20 +146,20 @@ To prevent the logs from being removed after a shutdown, simply set the
 >>> test.options.nocleanup = True
 >>> test.shutdown()
 20XX-XX-XXTXX:XX:XX.XXXXXXX TestFramework (INFO): Stopping nodes
-20XX-XX-XXTXX:XX:XX.XXXXXXX TestFramework (INFO): Not cleaning up dir /path/to/blockle_func_test_XXXXXXX on exit
+20XX-XX-XXTXX:XX:XX.XXXXXXX TestFramework (INFO): Not cleaning up dir /path/to/emblade_func_test_XXXXXXX on exit
 20XX-XX-XXTXX:XX:XX.XXXXXXX TestFramework (INFO): Tests successful
 ```
 
-The following utility consolidates logs from the blockled nodes and the
-underlying `BlockleTestFramework`:
+The following utility consolidates logs from the embladed nodes and the
+underlying `EmbladeTestFramework`:
 
-* `/path/to/blockle/test/functional/combine_logs.py
-  '/path/to/blockle_func_test_XXXXXXX'`
+* `/path/to/emblade/test/functional/combine_logs.py
+  '/path/to/emblade_func_test_XXXXXXX'`
 
 ## 6. Custom `TestShell` parameters
 
 The `TestShell` object initializes with the default settings inherited from the
-`BlockleTestFramework` class. The user can override these in
+`EmbladeTestFramework` class. The user can override these in
 `TestShell.setup(key=value)`.
 
 **Note:** `TestShell.reset()` will reset test parameters to default values and
@@ -167,20 +167,20 @@ can be called after the TestShell is shut down.
 
 | Test parameter key | Default Value | Description |
 |---|---|---|
-| `bind_to_localhost_only` | `True` | Binds blockled RPC services to `127.0.0.1` if set to `True`.|
-| `cachedir` | `"/path/to/blockle/test/cache"` | Sets the blockled datadir directory. |
-| `chain`  | `"regtest"` | Sets the chain-type for the underlying test blockled processes. |
-| `configfile` | `"/path/to/blockle/test/config.ini"` | Sets the location of the test framework config file. |
-| `coveragedir` | `None` | Records blockled RPC test coverage into this directory if set. |
+| `bind_to_localhost_only` | `True` | Binds embladed RPC services to `127.0.0.1` if set to `True`.|
+| `cachedir` | `"/path/to/emblade/test/cache"` | Sets the embladed datadir directory. |
+| `chain`  | `"regtest"` | Sets the chain-type for the underlying test embladed processes. |
+| `configfile` | `"/path/to/emblade/test/config.ini"` | Sets the location of the test framework config file. |
+| `coveragedir` | `None` | Records embladed RPC test coverage into this directory if set. |
 | `loglevel` | `INFO` | Logs events at this level and higher. Can be set to `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`. |
 | `nocleanup` | `False` | Cleans up temporary test directory if set to `True` during `shutdown`. |
-| `noshutdown` | `False` | Does not stop blockled instances after `shutdown` if set to `True`. |
-| `num_nodes` | `1` | Sets the number of initialized blockled processes. |
+| `noshutdown` | `False` | Does not stop embladed instances after `shutdown` if set to `True`. |
+| `num_nodes` | `1` | Sets the number of initialized embladed processes. |
 | `perf` | False | Profiles running nodes with `perf` for the duration of the test if set to `True`. |
-| `rpc_timeout` | `60` | Sets the RPC server timeout for the underlying blockled processes. |
+| `rpc_timeout` | `60` | Sets the RPC server timeout for the underlying embladed processes. |
 | `setup_clean_chain` | `False` | Initializes an empty blockchain by default. A 199-block-long chain is initialized if set to `True`. |
 | `randomseed` | Random Integer | `TestShell.options.randomseed` is a member of `TestShell` which can be accessed during a test to seed a random generator. User can override default with a constant value for reproducible test runs. |
-| `supports_cli` | `False` | Whether the blockle-cli utility is compiled and available for the test. |
+| `supports_cli` | `False` | Whether the emblade-cli utility is compiled and available for the test. |
 | `tmpdir` | `"/var/folders/.../"` | Sets directory for test logs. Will be deleted upon a successful test run unless `nocleanup` is set to `True` |
 | `trace_rpc` | `False` | Logs all RPC calls if set to `True`. |
-| `usecli` | `False` | Uses the blockle-cli interface for all blockled commands instead of directly calling the RPC server. Requires `supports_cli`. |
+| `usecli` | `False` | Uses the emblade-cli interface for all embladed commands instead of directly calling the RPC server. Requires `supports_cli`. |

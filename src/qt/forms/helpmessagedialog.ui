@@ -52,7 +52,7 @@
         </size>
        </property>
        <property name="pixmap">
-        <pixmap resource="../blockle.qrc">:/icons/blockle</pixmap>
+        <pixmap resource="../emblade.qrc">:/icons/emblade</pixmap>
        </property>
        <property name="scaledContents">
         <bool>true</bool>
@@ -150,7 +150,7 @@
   </layout>
  </widget>
  <resources>
-  <include location="../blockle.qrc"/>
+  <include location="../emblade.qrc"/>
  </resources>
  <connections>
   <connection>

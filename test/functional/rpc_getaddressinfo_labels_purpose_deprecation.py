@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2020-2019 The Blockle Core developers
+# Copyright (c) 2020-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """
@@ -8,12 +8,12 @@ containing a JSON object of `name` and purpose` key-value pairs. It now
 returns an array containing only the label name.
 
 """
-from test_framework.test_framework import BlockleTestFramework
+from test_framework.test_framework import EmbladeTestFramework
 from test_framework.util import assert_equal
 
 LABELS_TO_TEST = frozenset({"" , "New 𝅘𝅥𝅯 $<#>&!рыба Label"})
 
-class GetAddressInfoLabelsPurposeDeprecationTest(BlockleTestFramework):
+class GetAddressInfoLabelsPurposeDeprecationTest(EmbladeTestFramework):
     def set_test_params(self):
         self.num_nodes = 2
         self.setup_clean_chain = False

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-# Copyright (c) 2015-2019 The Blockle Core developers
+# Copyright (c) 2015-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test multisig RPCs"""
 
 from test_framework.descriptors import descsum_create, drop_origins
-from test_framework.test_framework import BlockleTestFramework
+from test_framework.test_framework import EmbladeTestFramework
 from test_framework.util import (
     assert_raises_rpc_error,
     assert_equal,
@@ -18,7 +18,7 @@ import itertools
 import json
 import os
 
-class RpcCreateMultiSigTest(BlockleTestFramework):
+class RpcCreateMultiSigTest(EmbladeTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 3

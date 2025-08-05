@@ -1,4 +1,4 @@
-// Copyright (c) 2018-2019 The blockle Core developers
+// Copyright (c) 2018-2019 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -6,8 +6,8 @@
 
 #include <chainparams.h>
 #include <key.h>
-#include <qt/blockle.h>
-#include <qt/blocklegui.h>
+#include <qt/emblade.h>
+#include <qt/embladegui.h>
 #include <qt/networkstyle.h>
 #include <qt/rpcconsole.h>
 #include <shutdown.h>
@@ -16,7 +16,7 @@
 #include <validation.h>
 
 #if defined(HAVE_CONFIG_H)
-#include <config/blockle-config.h>
+#include <config/emblade-config.h>
 #endif
 
 #include <QAction>
@@ -47,7 +47,7 @@ void TestRpcCommand(RPCConsole* console)
 }
 } // namespace
 
-//! Entry point for blockleApplication tests.
+//! Entry point for embladeApplication tests.
 void AppTests::appTests()
 {
 #ifdef Q_OS_MAC
@@ -57,7 +57,7 @@ void AppTests::appTests()
         // and fails to handle returned nulls
         // (https://bugreports.qt.io/browse/QTBUG-49686).
         QWARN("Skipping AppTests on mac build with 'minimal' platform set due to Qt bugs. To run AppTests, invoke "
-              "with 'QT_QPA_PLATFORM=cocoa test_blockle-qt' on mac, or else use a linux or windows build.");
+              "with 'QT_QPA_PLATFORM=cocoa test_emblade-qt' on mac, or else use a linux or windows build.");
         return;
     }
 #endif
@@ -71,7 +71,7 @@ void AppTests::appTests()
     QScopedPointer<const NetworkStyle> style(NetworkStyle::instantiate(Params().NetworkIDString()));
     m_app.setupPlatformStyle();
     m_app.createWindow(style.data());
-    connect(&m_app, &blockleApplication::windowShown, this, &AppTests::guiTests);
+    connect(&m_app, &embladeApplication::windowShown, this, &AppTests::guiTests);
     expectCallback("guiTests");
     m_app.baseInitialize();
     m_app.requestInitialize();
@@ -84,11 +84,11 @@ void AppTests::appTests()
     UnloadBlockIndex();
 }
 
-//! Entry point for blockleGUI tests.
-void AppTests::guiTests(blockleGUI* window)
+//! Entry point for embladeGUI tests.
+void AppTests::guiTests(embladeGUI* window)
 {
     HandleCallback callback{"guiTests", *this};
-    connect(window, &blockleGUI::consoleShown, this, &AppTests::consoleTests);
+    connect(window, &embladeGUI::consoleShown, this, &AppTests::consoleTests);
     expectCallback("consoleTests");
     QAction* action = window->findChild<QAction*>("openRPCConsoleAction");
     action->activate(QAction::Trigger);

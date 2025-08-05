@@ -50,16 +50,16 @@ before_build:
       }
 - cmd: python build_msvc\msvc-autogen.py
 build_script:
-- cmd: msbuild /p:TrackFileAccess=false build_msvc\blockle.sln /m /v:q /nologo
+- cmd: msbuild /p:TrackFileAccess=false build_msvc\emblade.sln /m /v:q /nologo
 after_build:
-#- 7z a blockle-%APPVEYOR_BUILD_VERSION%.zip %APPVEYOR_BUILD_FOLDER%\build_msvc\%platform%\%configuration%\*.exe
+#- 7z a emblade-%APPVEYOR_BUILD_VERSION%.zip %APPVEYOR_BUILD_FOLDER%\build_msvc\%platform%\%configuration%\*.exe
 test_script:
-- cmd: src\test_blockle.exe -l test_suite
-- cmd: src\bench_blockle.exe -evals=1 -scaling=0 > NUL
-- ps:  python test\util\blockle-util-test.py
+- cmd: src\test_emblade.exe -l test_suite
+- cmd: src\bench_emblade.exe -evals=1 -scaling=0 > NUL
+- ps:  python test\util\emblade-util-test.py
 - cmd: python test\util\rpcauth-test.py
 # Fee estimation test failing on appveyor with: WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted.
 - cmd: python test\functional\test_runner.py --ci --quiet --combinedlogslen=4000 --failfast --exclude feature_fee_estimation
 artifacts:
-#- path: blockle-%APPVEYOR_BUILD_VERSION%.zip
+#- path: emblade-%APPVEYOR_BUILD_VERSION%.zip
 deploy: off

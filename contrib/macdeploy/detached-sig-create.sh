@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright (c) 2014-2019 The Blockle Core developers
+# Copyright (c) 2014-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -7,7 +7,7 @@ export LC_ALL=C
 set -e
 
 ROOTDIR=dist
-BUNDLE="${ROOTDIR}/Blockle-Qt.app"
+BUNDLE="${ROOTDIR}/Emblade-Qt.app"
 CODESIGN=codesign
 TEMPDIR=sign.temp
 TEMPLIST=${TEMPDIR}/signatures.txt

@@ -11,7 +11,7 @@
   </array>
 
   <key>CFBundleIconFile</key>
-  <string>blockle.icns</string>
+  <string>emblade.icns</string>
 
   <key>CFBundlePackageType</key>
   <string>APPL</string>
@@ -29,16 +29,16 @@
   <string>????</string>
 
   <key>CFBundleExecutable</key>
-  <string>Blockle-Qt</string>
+  <string>Emblade-Qt</string>
 
   <key>CFBundleName</key>
-  <string>Blockle-Qt</string>
+  <string>Emblade-Qt</string>
 
   <key>LSHasLocalizedDisplayName</key>
   <true/>
 
   <key>CFBundleIdentifier</key>
-  <string>org.blocklefoundation.Blockle-Qt</string>
+  <string>org.embladefoundation.Emblade-Qt</string>
 
   <key>CFBundleURLTypes</key>
   <array>
@@ -46,10 +46,10 @@
       <key>CFBundleTypeRole</key>
       <string>Editor</string>
       <key>CFBundleURLName</key>
-      <string>org.blockle.BlocklePayment</string>
+      <string>org.emblade.EmbladePayment</string>
       <key>CFBundleURLSchemes</key>
       <array>
-        <string>blockle</string>
+        <string>emblade</string>
       </array>
     </dict>
   </array>

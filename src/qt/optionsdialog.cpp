@@ -1,15 +1,15 @@
-// Copyright (c) 2011-2019 The blockle Core developers
+// Copyright (c) 2011-2019 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/blockle-config.h>
+#include <config/emblade-config.h>
 #endif
 
 #include <qt/optionsdialog.h>
 #include <qt/forms/ui_optionsdialog.h>
 
-#include <qt/blockleunits.h>
+#include <qt/embladeunits.h>
 #include <qt/guiconstants.h>
 #include <qt/guiutil.h>
 #include <qt/optionsmodel.h>
@@ -72,8 +72,8 @@ OptionsDialog::OptionsDialog(QWidget *parent, bool enableWallet) :
     /* remove Window tab on Mac */
     ui->tabWidget->removeTab(ui->tabWidget->indexOf(ui->tabWindow));
     /* hide launch at startup option on macOS */
-    ui->blockleAtStartup->setVisible(false);
-    ui->verticalLayout_Main->removeWidget(ui->blockleAtStartup);
+    ui->embladeAtStartup->setVisible(false);
+    ui->verticalLayout_Main->removeWidget(ui->embladeAtStartup);
     ui->verticalLayout_Main->removeItem(ui->horizontalSpacer_0_Main);
 #endif
 
@@ -87,10 +87,10 @@ OptionsDialog::OptionsDialog(QWidget *parent, bool enableWallet) :
     /* Display elements init */
     QDir translations(":translations");
 
-    ui->blockleAtStartup->setToolTip(ui->blockleAtStartup->toolTip().arg(PACKAGE_NAME));
-    ui->blockleAtStartup->setText(ui->blockleAtStartup->text().arg(PACKAGE_NAME));
+    ui->embladeAtStartup->setToolTip(ui->embladeAtStartup->toolTip().arg(PACKAGE_NAME));
+    ui->embladeAtStartup->setText(ui->embladeAtStartup->text().arg(PACKAGE_NAME));
 
-    ui->openblockleConfButton->setToolTip(ui->openblockleConfButton->toolTip().arg(PACKAGE_NAME));
+    ui->openembladeConfButton->setToolTip(ui->openembladeConfButton->toolTip().arg(PACKAGE_NAME));
 
     ui->lang->setToolTip(ui->lang->toolTip().arg(PACKAGE_NAME));
     ui->lang->addItem(QString("(") + tr("default") + QString(")"), QVariant(""));
@@ -110,7 +110,7 @@ OptionsDialog::OptionsDialog(QWidget *parent, bool enableWallet) :
             ui->lang->addItem(locale.nativeLanguageName() + QString(" (") + langStr + QString(")"), QVariant(langStr));
         }
     }
-    ui->unit->setModel(new blockleUnits(this));
+    ui->unit->setModel(new embladeUnits(this));
 
     /* Widget-to-option mapper */
     mapper = new QDataWidgetMapper(this);
@@ -200,7 +200,7 @@ void OptionsDialog::setCurrentTab(OptionsDialog::Tab tab)
 void OptionsDialog::setMapper()
 {
     /* Main */
-    mapper->addMapping(ui->blockleAtStartup, OptionsModel::StartAtStartup);
+    mapper->addMapping(ui->embladeAtStartup, OptionsModel::StartAtStartup);
     mapper->addMapping(ui->threadsScriptVerif, OptionsModel::ThreadsScriptVerif);
     mapper->addMapping(ui->databaseCache, OptionsModel::DatabaseCache);
     mapper->addMapping(ui->prune, OptionsModel::Prune);
@@ -260,7 +260,7 @@ void OptionsDialog::on_resetButton_clicked()
     }
 }
 
-void OptionsDialog::on_openblockleConfButton_clicked()
+void OptionsDialog::on_openembladeConfButton_clicked()
 {
     /* explain the purpose of the config file */
     QMessageBox::information(this, tr("Configuration options"),
@@ -268,7 +268,7 @@ void OptionsDialog::on_openblockleConfButton_clicked()
            "Additionally, any command-line options will override this configuration file."));
 
     /* show an error if there was some problem opening the file */
-    if (!GUIUtil::openblockleConf())
+    if (!GUIUtil::openembladeConf())
         QMessageBox::critical(this, tr("Error"), tr("The configuration file could not be opened."));
 }
 

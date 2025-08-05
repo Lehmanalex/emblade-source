@@ -1,14 +1,14 @@
-// Copyright (c) 2011-2019 The blockle Core developers
+// Copyright (c) 2011-2019 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/blockle-config.h>
+#include <config/emblade-config.h>
 #endif
 
 #include <qt/paymentserver.h>
 
-#include <qt/blockleunits.h>
+#include <qt/embladeunits.h>
 #include <qt/guiutil.h>
 #include <qt/optionsmodel.h>
 
@@ -38,7 +38,7 @@
 #include <QUrlQuery>
 
 const int PALLADIUM_IPC_CONNECT_TIMEOUT = 1000; // milliseconds
-const QString PALLADIUM_IPC_PREFIX("blockle:");
+const QString PALLADIUM_IPC_PREFIX("emblade:");
 
 //
 // Create a name that is unique for:
@@ -47,7 +47,7 @@ const QString PALLADIUM_IPC_PREFIX("blockle:");
 //
 static QString ipcServerName()
 {
-    QString name("blockleQt");
+    QString name("embladeQt");
 
     // Append a simple hash of the datadir
     // Note that GetDataDir(true) returns a different path
@@ -82,17 +82,17 @@ void PaymentServer::ipcParseCommandLine(interfaces::Node& node, int argc, char* 
         if (arg.startsWith("-"))
             continue;
 
-        // If the blockle: URI contains a payment request, we are not able to detect the
+        // If the emblade: URI contains a payment request, we are not able to detect the
         // network as that would require fetching and parsing the payment request.
         // That means clicking such an URI which contains a testnet payment request
         // will start a mainnet instance and throw a "wrong network" error.
-        if (arg.startsWith(PALLADIUM_IPC_PREFIX, Qt::CaseInsensitive)) // blockle: URI
+        if (arg.startsWith(PALLADIUM_IPC_PREFIX, Qt::CaseInsensitive)) // emblade: URI
         {
             if (savedPaymentRequests.contains(arg)) continue;
             savedPaymentRequests.insert(arg);
 
             SendCoinsRecipient r;
-            if (GUIUtil::parseblockleURI(arg, &r) && !r.address.isEmpty())
+            if (GUIUtil::parseembladeURI(arg, &r) && !r.address.isEmpty())
             {
                 auto tempChainParams = CreateChainParams(CBaseChainParams::MAIN);
 
@@ -155,7 +155,7 @@ PaymentServer::PaymentServer(QObject* parent, bool startLocalServer) :
     optionsModel(nullptr)
 {
     // Install global event filter to catch QFileOpenEvents
-    // on Mac: sent when you click blockle: links
+    // on Mac: sent when you click emblade: links
     // other OSes: helpful when dealing with payment request files
     if (parent)
         parent->installEventFilter(this);
@@ -172,7 +172,7 @@ PaymentServer::PaymentServer(QObject* parent, bool startLocalServer) :
         if (!uriServer->listen(name)) {
             // constructor is called early in init, so don't use "Q_EMIT message()" here
             QMessageBox::critical(nullptr, tr("Payment request error"),
-                tr("Cannot start blockle: click-to-pay handler"));
+                tr("Cannot start emblade: click-to-pay handler"));
         }
         else {
             connect(uriServer, &QLocalServer::newConnection, this, &PaymentServer::handleURIConnection);
@@ -185,7 +185,7 @@ PaymentServer::~PaymentServer()
 }
 
 //
-// OSX-specific way of handling blockle: URIs
+// OSX-specific way of handling emblade: URIs
 //
 bool PaymentServer::eventFilter(QObject *object, QEvent *event)
 {
@@ -220,18 +220,18 @@ void PaymentServer::handleURIOrFile(const QString& s)
         return;
     }
 
-    if (s.startsWith("blockle://", Qt::CaseInsensitive))
+    if (s.startsWith("emblade://", Qt::CaseInsensitive))
     {
-        Q_EMIT message(tr("URI handling"), tr("'blockle://' is not a valid URI. Use 'blockle:' instead."),
+        Q_EMIT message(tr("URI handling"), tr("'emblade://' is not a valid URI. Use 'emblade:' instead."),
             CClientUIInterface::MSG_ERROR);
     }
-    else if (s.startsWith(PALLADIUM_IPC_PREFIX, Qt::CaseInsensitive)) // blockle: URI
+    else if (s.startsWith(PALLADIUM_IPC_PREFIX, Qt::CaseInsensitive)) // emblade: URI
     {
         QUrlQuery uri((QUrl(s)));
         // normal URI
         {
             SendCoinsRecipient recipient;
-            if (GUIUtil::parseblockleURI(s, &recipient))
+            if (GUIUtil::parseembladeURI(s, &recipient))
             {
                 if (!IsValidDestinationString(recipient.address.toStdString())) {
                     if (uri.hasQueryItem("r")) {  // payment request
@@ -249,7 +249,7 @@ void PaymentServer::handleURIOrFile(const QString& s)
             }
             else
                 Q_EMIT message(tr("URI handling"),
-                    tr("URI cannot be parsed! This can be caused by an invalid blockle address or malformed URI parameters."),
+                    tr("URI cannot be parsed! This can be caused by an invalid emblade address or malformed URI parameters."),
                     CClientUIInterface::ICON_WARNING);
 
             return;

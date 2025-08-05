@@ -1,4 +1,4 @@
-// Copyright (c) 2011-2019 The blockle Core developers
+// Copyright (c) 2011-2019 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -275,7 +275,7 @@ void ReceiveCoinsDialog::copyURI()
     }
 
     const RecentRequestsTableModel * const submodel = model->getRecentRequestsTableModel();
-    const QString uri = GUIUtil::formatblockleURI(submodel->entry(sel.row()).recipient);
+    const QString uri = GUIUtil::formatembladeURI(submodel->entry(sel.row()).recipient);
     GUIUtil::setClipboard(uri);
 }
 

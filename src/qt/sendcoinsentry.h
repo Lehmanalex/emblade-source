@@ -1,4 +1,4 @@
-// Copyright (c) 2011-2019 The blockle Core developers
+// Copyright (c) 2011-2019 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -21,7 +21,7 @@ namespace Ui {
 }
 
 /**
- * A single entry in the dialog for sending blockles.
+ * A single entry in the dialog for sending emblades.
  * Stacked widget, with different UIs for payment requests
  * with a strong payee identity.
  */

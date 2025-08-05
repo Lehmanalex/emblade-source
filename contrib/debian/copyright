@@ -1,14 +1,14 @@
 Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Blockle
+Upstream-Name: Emblade
 Upstream-Contact: Satoshi Nakamoto <satoshin@gmx.com>
- irc://#blockle@freenode.net
-Source: https://github.com/NotRin7/blockle
+ irc://#emblade@freenode.net
+Source: https://github.com/NotRin7/emblade
 
 Files: *
 Copyright: 2009-2020, Bitcoin Core Developers
-Copyright: 2024, Blockle Core Developers
+Copyright: 2024, Emblade Core Developers
 License: Expat
-Comment: The Blockle Core Developers encompasses the current developers listed on blockle.org,
+Comment: The Emblade Core Developers encompasses the current developers listed on emblade.org,
          as well as the numerous contributors to the project.
 
 Files: debian/*
@@ -76,12 +76,12 @@ Copyright: Stephen Hutchings, Jonas Schnelli
 License: Expat
 Comment: Modifications of Stephen Hutchings' Typicons
 
-Files: src/qt/res/icons/blockle.*
-       share/pixmaps/blockle*
-       src/qt/res/src/blockle.svg
+Files: src/qt/res/icons/emblade.*
+       share/pixmaps/emblade*
+       src/qt/res/src/emblade.svg
 Copyright: Bitboy, Jonas Schnelli
 License: public-domain
-Comment: Site: https://blockletalk.org/?topic=1756.0
+Comment: Site: https://embladetalk.org/?topic=1756.0
 
 Files: src/qt/res/icons/proxy.png
        src/qt/res/src/proxy.svg

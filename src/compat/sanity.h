@@ -1,4 +1,4 @@
-// Copyright (c) 2009-2014 The Blockle Core developers
+// Copyright (c) 2009-2014 The Emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 

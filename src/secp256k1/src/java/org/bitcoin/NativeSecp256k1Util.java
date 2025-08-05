@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.blockle;
+package org.emblade;
 
 public class NativeSecp256k1Util{
 

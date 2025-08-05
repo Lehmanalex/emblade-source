@@ -1,4 +1,4 @@
-// Copyright (c) 2011-2019 The blockle Core developers
+// Copyright (c) 2011-2019 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -6,7 +6,7 @@
 #define PALLADIUM_QT_WALLETMODEL_H
 
 #if defined(HAVE_CONFIG_H)
-#include <config/blockle-config.h>
+#include <config/emblade-config.h>
 #endif
 
 #include <key.h>
@@ -46,7 +46,7 @@ QT_BEGIN_NAMESPACE
 class QTimer;
 QT_END_NAMESPACE
 
-/** Interface to blockle wallet from Qt view code. */
+/** Interface to emblade wallet from Qt view code. */
 class WalletModel : public QObject
 {
     Q_OBJECT

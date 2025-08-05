@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2020 The Blockle Core developers
+# Copyright (c) 2020 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """
@@ -7,9 +7,9 @@ Test deprecation of the RPC getaddressinfo `label` field. It has been
 superceded by the `labels` field.
 
 """
-from test_framework.test_framework import BlockleTestFramework
+from test_framework.test_framework import EmbladeTestFramework
 
-class GetAddressInfoLabelDeprecationTest(BlockleTestFramework):
+class GetAddressInfoLabelDeprecationTest(EmbladeTestFramework):
     def set_test_params(self):
         self.num_nodes = 2
         self.setup_clean_chain = False

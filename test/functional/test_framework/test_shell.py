@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-# Copyright (c) 2019 The Blockle Core developers
+# Copyright (c) 2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-from test_framework.test_framework import BlockleTestFramework
+from test_framework.test_framework import EmbladeTestFramework
 
 class TestShell:
-    """Wrapper Class for BlockleTestFramework.
+    """Wrapper Class for EmbladeTestFramework.
 
-    The TestShell class extends the BlockleTestFramework
+    The TestShell class extends the EmbladeTestFramework
     rpc & daemon process management functionality to external
     python environments.
 
     It is a singleton class, which ensures that users only
     start a single TestShell at a time."""
 
-    class __TestShell(BlockleTestFramework):
+    class __TestShell(EmbladeTestFramework):
         def set_test_params(self):
             pass
 
@@ -28,7 +28,7 @@ class TestShell:
                 return
 
             # Num_nodes parameter must be set
-            # by BlockleTestFramework child class.
+            # by EmbladeTestFramework child class.
             self.num_nodes = 1
 
             # User parameters override default values.

@@ -7,18 +7,18 @@ define(_CLIENT_VERSION_RC, 0)
 define(_CLIENT_VERSION_IS_RELEASE, true)
 define(_COPYRIGHT_YEAR, 2024)
 define(_COPYRIGHT_HOLDERS,[The %s developers])
-define(_COPYRIGHT_HOLDERS_SUBSTITUTION,[[Blockle Core]])
-AC_INIT([Blockle Core],m4_join([.], _CLIENT_VERSION_MAJOR, _CLIENT_VERSION_MINOR, _CLIENT_VERSION_REVISION, m4_if(_CLIENT_VERSION_BUILD, [0], [], _CLIENT_VERSION_BUILD))m4_if(_CLIENT_VERSION_RC, [0], [], [rc]_CLIENT_VERSION_RC),[https://github.com/NotRin7/blockle/issues],[blockle],[https://blockle-coin.com/])
+define(_COPYRIGHT_HOLDERS_SUBSTITUTION,[[Emblade Core]])
+AC_INIT([Emblade Core],m4_join([.], _CLIENT_VERSION_MAJOR, _CLIENT_VERSION_MINOR, _CLIENT_VERSION_REVISION, m4_if(_CLIENT_VERSION_BUILD, [0], [], _CLIENT_VERSION_BUILD))m4_if(_CLIENT_VERSION_RC, [0], [], [rc]_CLIENT_VERSION_RC),[https://github.com/NotRin7/emblade/issues],[emblade],[https://emblade-coin.com/])
 AC_CONFIG_SRCDIR([src/validation.cpp])
-AC_CONFIG_HEADERS([src/config/blockle-config.h])
+AC_CONFIG_HEADERS([src/config/emblade-config.h])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIR([build-aux/m4])
 
-PALLADIUM_DAEMON_NAME=blockled
-PALLADIUM_GUI_NAME=blockle-qt
-PALLADIUM_CLI_NAME=blockle-cli
-PALLADIUM_TX_NAME=blockle-tx
-PALLADIUM_WALLET_TOOL_NAME=blockle-wallet
+PALLADIUM_DAEMON_NAME=embladed
+PALLADIUM_GUI_NAME=emblade-qt
+PALLADIUM_CLI_NAME=emblade-cli
+PALLADIUM_TX_NAME=emblade-tx
+PALLADIUM_WALLET_TOOL_NAME=emblade-wallet
 
 dnl Unless the user specified ARFLAGS, force it to be cr
 AC_ARG_VAR(ARFLAGS, [Flags for the archiver, defaults to <cr> if not set])
@@ -467,39 +467,39 @@ CPPFLAGS="$CPPFLAGS -DHAVE_BUILD_INFO -D__STDC_FORMAT_MACROS"
 
 AC_ARG_WITH([utils],
   [AS_HELP_STRING([--with-utils],
-  [build blockle-cli blockle-tx blockle-wallet (default=yes)])],
-  [build_blockle_utils=$withval],
-  [build_blockle_utils=yes])
+  [build emblade-cli emblade-tx emblade-wallet (default=yes)])],
+  [build_emblade_utils=$withval],
+  [build_emblade_utils=yes])
 
 AC_ARG_ENABLE([util-cli],
   [AS_HELP_STRING([--enable-util-cli],
-  [build blockle-cli])],
-  [build_blockle_cli=$enableval],
-  [build_blockle_cli=$build_blockle_utils])
+  [build emblade-cli])],
+  [build_emblade_cli=$enableval],
+  [build_emblade_cli=$build_emblade_utils])
 
 AC_ARG_ENABLE([util-tx],
   [AS_HELP_STRING([--enable-util-tx],
-  [build blockle-tx])],
-  [build_blockle_tx=$enableval],
-  [build_blockle_tx=$build_blockle_utils])
+  [build emblade-tx])],
+  [build_emblade_tx=$enableval],
+  [build_emblade_tx=$build_emblade_utils])
 
 AC_ARG_ENABLE([util-wallet],
   [AS_HELP_STRING([--enable-util-wallet],
-  [build blockle-wallet])],
-  [build_blockle_wallet=$enableval],
-  [build_blockle_wallet=$build_blockle_utils])
+  [build emblade-wallet])],
+  [build_emblade_wallet=$enableval],
+  [build_emblade_wallet=$build_emblade_utils])
 
 AC_ARG_WITH([libs],
   [AS_HELP_STRING([--with-libs],
   [build libraries (default=yes)])],
-  [build_blockle_libs=$withval],
-  [build_blockle_libs=yes])
+  [build_emblade_libs=$withval],
+  [build_emblade_libs=yes])
 
 AC_ARG_WITH([daemon],
   [AS_HELP_STRING([--with-daemon],
-  [build blockled daemon (default=yes)])],
-  [build_blockled=$withval],
-  [build_blockled=yes])
+  [build embladed daemon (default=yes)])],
+  [build_embladed=$withval],
+  [build_embladed=yes])
 
 use_pkgconfig=yes
 case $host in
@@ -656,7 +656,7 @@ AC_C_BIGENDIAN
 dnl Check for pthread compile/link requirements
 AX_PTHREAD
 
-dnl The following macro will add the necessary defines to blockle-config.h, but
+dnl The following macro will add the necessary defines to emblade-config.h, but
 dnl they also need to be passed down to any subprojects. Pull the results out of
 dnl the cache and add them to CPPFLAGS.
 AC_SYS_LARGEFILE
@@ -1077,15 +1077,15 @@ AC_SUBST(LIBMEMENV)
 dnl enable-fuzz should disable all other targets
 if test "x$enable_fuzz" = "xyes"; then
   AC_MSG_WARN(enable-fuzz will disable all other targets)
-  build_blockle_utils=no
-  build_blockle_cli=no
-  build_blockle_tx=no
-  build_blockle_wallet=no
-  build_blockled=no
-  build_blockle_libs=no
-  blockle_enable_qt=no
-  blockle_enable_qt_test=no
-  blockle_enable_qt_dbus=no
+  build_emblade_utils=no
+  build_emblade_cli=no
+  build_emblade_tx=no
+  build_emblade_wallet=no
+  build_embladed=no
+  build_emblade_libs=no
+  emblade_enable_qt=no
+  emblade_enable_qt_test=no
+  emblade_enable_qt_dbus=no
   enable_wallet=no
   use_bench=no
   use_upnp=no
@@ -1093,7 +1093,7 @@ if test "x$enable_fuzz" = "xyes"; then
 else
   PALLADIUM_QT_INIT
 
-  dnl sets $blockle_enable_qt, $blockle_enable_qt_test, $blockle_enable_qt_dbus
+  dnl sets $emblade_enable_qt, $emblade_enable_qt_test, $emblade_enable_qt_dbus
   PALLADIUM_QT_CONFIGURE([$use_pkgconfig])
 fi
 
@@ -1131,7 +1131,7 @@ if test x$have_miniupnpc != xno; then
 fi
 fi
 
-if test x$build_blockle_wallet$build_blockle_cli$build_blockle_tx$build_blockled$blockle_enable_qt$use_tests$use_bench = xnonononononono; then
+if test x$build_emblade_wallet$build_emblade_cli$build_emblade_tx$build_embladed$emblade_enable_qt$use_tests$use_bench = xnonononononono; then
     use_boost=no
 else
     use_boost=yes
@@ -1145,7 +1145,7 @@ define(MINIMUM_REQUIRED_BOOST, 1.47.0)
 dnl Check for boost libs
 AX_BOOST_BASE([MINIMUM_REQUIRED_BOOST])
 if test x$want_boost = xno; then
-    AC_MSG_ERROR([[only libblockleconsensus can be built without boost]])
+    AC_MSG_ERROR([[only libembladeconsensus can be built without boost]])
 fi
 AX_BOOST_SYSTEM
 AX_BOOST_FILESYSTEM
@@ -1264,7 +1264,7 @@ if test x$use_pkgconfig = xyes; then
       if test x$use_qr != xno; then
         PALLADIUM_QT_CHECK([PKG_CHECK_MODULES([QR], [libqrencode], [have_qrencode=yes], [have_qrencode=no])])
       fi
-      if test x$build_blockle_cli$build_blockled$blockle_enable_qt$use_tests$use_bench != xnonononono; then
+      if test x$build_emblade_cli$build_embladed$emblade_enable_qt$use_tests$use_bench != xnonononono; then
         PKG_CHECK_MODULES([EVENT], [libevent >= 2.0.21],, [AC_MSG_ERROR(libevent version 2.0.21 or greater not found.)])
         if test x$TARGET_OS != xwindows; then
           PKG_CHECK_MODULES([EVENT_PTHREADS], [libevent_pthreads >= 2.0.21],, [AC_MSG_ERROR(libevent_pthreads version 2.0.21 or greater not found.)])
@@ -1284,7 +1284,7 @@ if test x$use_pkgconfig = xyes; then
   )
 else
 
-  if test x$build_blockle_cli$build_blockled$blockle_enable_qt$use_tests$use_bench != xnonononono; then
+  if test x$build_emblade_cli$build_embladed$emblade_enable_qt$use_tests$use_bench != xnonononono; then
     AC_CHECK_HEADER([event2/event.h],, AC_MSG_ERROR(libevent headers missing),)
     AC_CHECK_LIB([event],[main],EVENT_LIBS=-levent,AC_MSG_ERROR(libevent missing))
     if test x$TARGET_OS != xwindows; then
@@ -1325,7 +1325,7 @@ dnl univalue check
 
 need_bundled_univalue=yes
 
-if test x$build_blockle_wallet$build_blockle_cli$build_blockle_tx$build_blockled$blockle_enable_qt$use_tests$use_bench = xnonononononono; then
+if test x$build_emblade_wallet$build_emblade_cli$build_emblade_tx$build_embladed$emblade_enable_qt$use_tests$use_bench = xnonononononono; then
   need_bundled_univalue=no
 else
 
@@ -1369,29 +1369,29 @@ AM_CONDITIONAL([EMBEDDED_UNIVALUE],[test x$need_bundled_univalue = xyes])
 AC_SUBST(UNIVALUE_CFLAGS)
 AC_SUBST(UNIVALUE_LIBS)
 
-AC_MSG_CHECKING([whether to build blockled])
-AM_CONDITIONAL([BUILD_PALLADIUMD], [test x$build_blockled = xyes])
-AC_MSG_RESULT($build_blockled)
+AC_MSG_CHECKING([whether to build embladed])
+AM_CONDITIONAL([BUILD_PALLADIUMD], [test x$build_embladed = xyes])
+AC_MSG_RESULT($build_embladed)
 
-AC_MSG_CHECKING([whether to build blockle-cli])
-AM_CONDITIONAL([BUILD_PALLADIUM_CLI], [test x$build_blockle_cli = xyes])
-AC_MSG_RESULT($build_blockle_cli)
+AC_MSG_CHECKING([whether to build emblade-cli])
+AM_CONDITIONAL([BUILD_PALLADIUM_CLI], [test x$build_emblade_cli = xyes])
+AC_MSG_RESULT($build_emblade_cli)
 
-AC_MSG_CHECKING([whether to build blockle-tx])
-AM_CONDITIONAL([BUILD_PALLADIUM_TX], [test x$build_blockle_tx = xyes])
-AC_MSG_RESULT($build_blockle_tx)
+AC_MSG_CHECKING([whether to build emblade-tx])
+AM_CONDITIONAL([BUILD_PALLADIUM_TX], [test x$build_emblade_tx = xyes])
+AC_MSG_RESULT($build_emblade_tx)
 
-AC_MSG_CHECKING([whether to build blockle-wallet])
-AM_CONDITIONAL([BUILD_PALLADIUM_WALLET], [test x$build_blockle_wallet = xyes])
-AC_MSG_RESULT($build_blockle_wallet)
+AC_MSG_CHECKING([whether to build emblade-wallet])
+AM_CONDITIONAL([BUILD_PALLADIUM_WALLET], [test x$build_emblade_wallet = xyes])
+AC_MSG_RESULT($build_emblade_wallet)
 
 AC_MSG_CHECKING([whether to build libraries])
-AM_CONDITIONAL([BUILD_PALLADIUM_LIBS], [test x$build_blockle_libs = xyes])
-if test x$build_blockle_libs = xyes; then
+AM_CONDITIONAL([BUILD_PALLADIUM_LIBS], [test x$build_emblade_libs = xyes])
+if test x$build_emblade_libs = xyes; then
   AC_DEFINE(HAVE_CONSENSUS_LIB, 1, [Define this symbol if the consensus lib has been built])
-  AC_CONFIG_FILES([libblockleconsensus.pc:libblockleconsensus.pc.in])
+  AC_CONFIG_FILES([libembladeconsensus.pc:libembladeconsensus.pc.in])
 fi
-AC_MSG_RESULT($build_blockle_libs)
+AC_MSG_RESULT($build_emblade_libs)
 
 AC_LANG_POP
 
@@ -1454,13 +1454,13 @@ fi
 
 dnl these are only used when qt is enabled
 BUILD_TEST_QT=""
-if test x$blockle_enable_qt != xno; then
+if test x$emblade_enable_qt != xno; then
   dnl enable dbus support
   AC_MSG_CHECKING([whether to build GUI with support for D-Bus])
-  if test x$blockle_enable_qt_dbus != xno; then
+  if test x$emblade_enable_qt_dbus != xno; then
     AC_DEFINE([USE_DBUS],[1],[Define if dbus support should be compiled in])
   fi
-  AC_MSG_RESULT($blockle_enable_qt_dbus)
+  AC_MSG_RESULT($emblade_enable_qt_dbus)
 
   dnl enable qr support
   AC_MSG_CHECKING([whether to build GUI with support for QR codes])
@@ -1481,8 +1481,8 @@ if test x$blockle_enable_qt != xno; then
     AC_MSG_WARN("xgettext is required to update qt translations")
   fi
 
-  AC_MSG_CHECKING([whether to build test_blockle-qt])
-  if test x$use_gui_tests$blockle_enable_qt_test = xyesyes; then
+  AC_MSG_CHECKING([whether to build test_emblade-qt])
+  if test x$use_gui_tests$emblade_enable_qt_test = xyesyes; then
     AC_MSG_RESULT([yes])
     BUILD_TEST_QT="yes"
   else
@@ -1492,7 +1492,7 @@ fi
 
 AM_CONDITIONAL([ENABLE_ZMQ], [test "x$use_zmq" = "xyes"])
 
-AC_MSG_CHECKING([whether to build test_blockle])
+AC_MSG_CHECKING([whether to build test_emblade])
 if test x$use_tests = xyes; then
   AC_MSG_RESULT([yes])
   BUILD_TEST="yes"
@@ -1508,7 +1508,7 @@ else
   AC_MSG_RESULT([no])
 fi
 
-if test x$build_blockle_wallet$build_blockle_cli$build_blockle_tx$build_blockle_libs$build_blockled$blockle_enable_qt$use_bench$use_tests = xnononononononono; then
+if test x$build_emblade_wallet$build_emblade_cli$build_emblade_tx$build_emblade_libs$build_embladed$emblade_enable_qt$use_bench$use_tests = xnononononononono; then
   AC_MSG_ERROR([No targets! Please specify at least one of: --with-utils --with-libs --with-daemon --with-gui --enable-bench or --enable-tests])
 fi
 
@@ -1518,7 +1518,7 @@ AM_CONDITIONAL([TARGET_WINDOWS], [test x$TARGET_OS = xwindows])
 AM_CONDITIONAL([ENABLE_WALLET],[test x$enable_wallet = xyes])
 AM_CONDITIONAL([ENABLE_TESTS],[test x$BUILD_TEST = xyes])
 AM_CONDITIONAL([ENABLE_FUZZ],[test x$enable_fuzz = xyes])
-AM_CONDITIONAL([ENABLE_QT],[test x$blockle_enable_qt = xyes])
+AM_CONDITIONAL([ENABLE_QT],[test x$emblade_enable_qt = xyes])
 AM_CONDITIONAL([ENABLE_QT_TESTS],[test x$BUILD_TEST_QT = xyes])
 AM_CONDITIONAL([ENABLE_BENCH],[test x$use_bench = xyes])
 AM_CONDITIONAL([USE_QRCODE], [test x$use_qr = xyes])
@@ -1604,7 +1604,7 @@ AM_COND_IF([HAVE_DOXYGEN], [AC_CONFIG_FILES([doc/Doxyfile])])
 AC_CONFIG_LINKS([contrib/filter-lcov.py:contrib/filter-lcov.py])
 AC_CONFIG_LINKS([test/functional/test_runner.py:test/functional/test_runner.py])
 AC_CONFIG_LINKS([test/fuzz/test_runner.py:test/fuzz/test_runner.py])
-AC_CONFIG_LINKS([test/util/blockle-util-test.py:test/util/blockle-util-test.py])
+AC_CONFIG_LINKS([test/util/emblade-util-test.py:test/util/emblade-util-test.py])
 AC_CONFIG_LINKS([test/util/rpcauth-test.py:test/util/rpcauth-test.py])
 
 dnl boost's m4 checks do something really nasty: they export these vars. As a
@@ -1650,8 +1650,8 @@ esac
 echo
 echo "Options used to compile and link:"
 echo "  with wallet   = $enable_wallet"
-echo "  with gui / qt = $blockle_enable_qt"
-if test x$blockle_enable_qt != xno; then
+echo "  with gui / qt = $emblade_enable_qt"
+if test x$emblade_enable_qt != xno; then
     echo "    with qr     = $use_qr"
 fi
 echo "  with zmq      = $use_zmq"

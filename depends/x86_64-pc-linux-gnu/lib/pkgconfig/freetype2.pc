@@ -1,7 +1,7 @@
-prefix=/root/blockle/depends/x86_64-pc-linux-gnu
-exec_prefix=/root/blockle/depends/x86_64-pc-linux-gnu
-libdir=/root/blockle/depends/x86_64-pc-linux-gnu/lib
-includedir=/root/blockle/depends/x86_64-pc-linux-gnu/include
+prefix=/root/emblade/depends/x86_64-pc-linux-gnu
+exec_prefix=/root/emblade/depends/x86_64-pc-linux-gnu
+libdir=/root/emblade/depends/x86_64-pc-linux-gnu/lib
+includedir=/root/emblade/depends/x86_64-pc-linux-gnu/include
 
 Name: FreeType 2
 URL: http://freetype.org

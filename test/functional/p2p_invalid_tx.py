@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2015-2019 The Blockle Core developers
+# Copyright (c) 2015-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test node responses to invalid transactions.
@@ -14,7 +14,7 @@ from test_framework.messages import (
     CTxOut,
 )
 from test_framework.mininode import P2PDataStore
-from test_framework.test_framework import BlockleTestFramework
+from test_framework.test_framework import EmbladeTestFramework
 from test_framework.util import (
     assert_equal,
     wait_until,
@@ -22,7 +22,7 @@ from test_framework.util import (
 from data import invalid_txs
 
 
-class InvalidTxRequestTest(BlockleTestFramework):
+class InvalidTxRequestTest(EmbladeTestFramework):
     def set_test_params(self):
         self.num_nodes = 1
         self.extra_args = [[

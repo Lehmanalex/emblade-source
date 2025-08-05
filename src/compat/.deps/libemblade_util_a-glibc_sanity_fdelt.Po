@@ -1,0 +1,4 @@
+compat/libemblade_util_a-glibc_sanity_fdelt.o: \
+ compat/glibc_sanity_fdelt.cpp config/emblade-config.h
+
+config/emblade-config.h:

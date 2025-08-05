@@ -1,5 +1,5 @@
 ---
-name: "blockle-dmg-signer"
+name: "emblade-dmg-signer"
 distro: "ubuntu"
 suites:
 - "bionic"
@@ -8,10 +8,10 @@ architectures:
 packages:
 - "faketime"
 remotes:
-- "url": "https://github.com/blockle-core/blockle-detached-sigs.git"
+- "url": "https://github.com/emblade-core/emblade-detached-sigs.git"
   "dir": "signature"
 files:
-- "blockle-osx-unsigned.tar.gz"
+- "emblade-osx-unsigned.tar.gz"
 script: |
   set -e -o pipefail
 
@@ -30,8 +30,8 @@ script: |
     chmod +x ${WRAP_DIR}/${prog}
   done
 
-  UNSIGNED=blockle-osx-unsigned.tar.gz
-  SIGNED=blockle-osx-signed.dmg
+  UNSIGNED=emblade-osx-unsigned.tar.gz
+  SIGNED=emblade-osx-signed.dmg
 
   tar -xf ${UNSIGNED}
   OSX_VOLNAME="$(cat osx_volname)"

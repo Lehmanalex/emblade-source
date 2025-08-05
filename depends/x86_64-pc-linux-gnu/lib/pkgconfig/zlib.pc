@@ -1,4 +1,4 @@
-prefix=/root/blockle/depends/x86_64-pc-linux-gnu
+prefix=/root/emblade/depends/x86_64-pc-linux-gnu
 exec_prefix=${prefix}
 libdir=${exec_prefix}/lib
 sharedlibdir=${libdir}

@@ -1,4 +1,4 @@
-// Copyright (c) 2011-2020 The blockle Core developers
+// Copyright (c) 2011-2020 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -36,7 +36,7 @@ class QUrl;
 class QWidget;
 QT_END_NAMESPACE
 
-/** Utility functions used by the blockle Qt UI.
+/** Utility functions used by the emblade Qt UI.
  */
 namespace GUIUtil
 {
@@ -50,10 +50,10 @@ namespace GUIUtil
     // Set up widget for address
     void setupAddressWidget(QValidatedLineEdit *widget, QWidget *parent);
 
-    // Parse "blockle:" URI into recipient object, return true on successful parsing
-    bool parseblockleURI(const QUrl &uri, SendCoinsRecipient *out);
-    bool parseblockleURI(QString uri, SendCoinsRecipient *out);
-    QString formatblockleURI(const SendCoinsRecipient &info);
+    // Parse "emblade:" URI into recipient object, return true on successful parsing
+    bool parseembladeURI(const QUrl &uri, SendCoinsRecipient *out);
+    bool parseembladeURI(QString uri, SendCoinsRecipient *out);
+    QString formatembladeURI(const SendCoinsRecipient &info);
 
     // Returns true if given address+amount meets "dust" definition
     bool isDust(interfaces::Node& node, const QString& address, const CAmount& amount);
@@ -128,7 +128,7 @@ namespace GUIUtil
     void openDebugLogfile();
 
     // Open the config file
-    bool openblockleConf();
+    bool openembladeConf();
 
     /** Qt event filter that intercepts ToolTipChange events, and replaces the tooltip with a rich text
       representation if needed. This assures that Qt can word-wrap long tooltip messages.

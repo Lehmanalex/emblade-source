@@ -1,4 +1,4 @@
-// Copyright (c) 2011-2018 The blockle Core developers
+// Copyright (c) 2011-2018 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -6,7 +6,7 @@
 #define PALLADIUM_QT_NOTIFICATOR_H
 
 #if defined(HAVE_CONFIG_H)
-#include <config/blockle-config.h>
+#include <config/emblade-config.h>
 #endif
 
 #include <QIcon>

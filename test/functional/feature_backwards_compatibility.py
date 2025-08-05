@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2018-2019 The Blockle Core developers
+# Copyright (c) 2018-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Backwards compatibility functional test
@@ -18,7 +18,7 @@ needs an older patch version.
 import os
 import shutil
 
-from test_framework.test_framework import BlockleTestFramework, SkipTest
+from test_framework.test_framework import EmbladeTestFramework, SkipTest
 from test_framework.descriptors import descsum_create
 
 from test_framework.util import (
@@ -27,7 +27,7 @@ from test_framework.util import (
     sync_mempools
 )
 
-class BackwardsCompatibilityTest(BlockleTestFramework):
+class BackwardsCompatibilityTest(EmbladeTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 5
@@ -60,17 +60,17 @@ class BackwardsCompatibilityTest(BlockleTestFramework):
             180100,
             170100
         ], binary=[
-            self.options.blockled,
-            self.options.blockled,
-            releases_path + "/v0.19.0.1/bin/blockled",
-            releases_path + "/v0.18.1/bin/blockled",
-            releases_path + "/v0.17.1/bin/blockled"
+            self.options.embladed,
+            self.options.embladed,
+            releases_path + "/v0.19.0.1/bin/embladed",
+            releases_path + "/v0.18.1/bin/embladed",
+            releases_path + "/v0.17.1/bin/embladed"
         ], binary_cli=[
-            self.options.blocklecli,
-            self.options.blocklecli,
-            releases_path + "/v0.19.0.1/bin/blockle-cli",
-            releases_path + "/v0.18.1/bin/blockle-cli",
-            releases_path + "/v0.17.1/bin/blockle-cli"
+            self.options.embladecli,
+            self.options.embladecli,
+            releases_path + "/v0.19.0.1/bin/emblade-cli",
+            releases_path + "/v0.18.1/bin/emblade-cli",
+            releases_path + "/v0.17.1/bin/emblade-cli"
         ])
 
         self.start_nodes()
@@ -306,14 +306,14 @@ class BackwardsCompatibilityTest(BlockleTestFramework):
         assert info['private_keys_enabled'] == False
         assert info['keypoolsize'] == 0
 
-        # RPC loadwallet failure causes blockled to exit, in addition to the RPC
+        # RPC loadwallet failure causes embladed to exit, in addition to the RPC
         # call failure, so the following test won't work:
         # assert_raises_rpc_error(-4, "Wallet loading failed.", node_v17.loadwallet, 'w3_v18')
 
         # Instead, we stop node and try to launch it with the wallet:
         self.stop_node(self.num_nodes - 1)
-        node_v17.assert_start_raises_init_error(["-wallet=w3_v18"], "Error: Error loading w3_v18: Wallet requires newer version of Blockle Core")
-        node_v17.assert_start_raises_init_error(["-wallet=w3"], "Error: Error loading w3: Wallet requires newer version of Blockle Core")
+        node_v17.assert_start_raises_init_error(["-wallet=w3_v18"], "Error: Error loading w3_v18: Wallet requires newer version of Emblade Core")
+        node_v17.assert_start_raises_init_error(["-wallet=w3"], "Error: Error loading w3: Wallet requires newer version of Emblade Core")
         self.start_node(self.num_nodes - 1)
 
         self.log.info("Test wallet upgrade path...")
@@ -325,7 +325,7 @@ class BackwardsCompatibilityTest(BlockleTestFramework):
         hdkeypath = info["hdkeypath"]
         pubkey = info["pubkey"]
 
-        # Copy the 0.17 wallet to the last Blockle Core version and open it:
+        # Copy the 0.17 wallet to the last Emblade Core version and open it:
         node_v17.unloadwallet("u1_v17")
         shutil.copytree(
             os.path.join(node_v17_wallets_dir, "u1_v17"),
@@ -337,7 +337,7 @@ class BackwardsCompatibilityTest(BlockleTestFramework):
         descriptor = "wpkh([" + info["hdmasterfingerprint"] + hdkeypath[1:] + "]" + pubkey + ")"
         assert_equal(info["desc"], descsum_create(descriptor))
 
-        # Copy the 0.19 wallet to the last Blockle Core version and open it:
+        # Copy the 0.19 wallet to the last Emblade Core version and open it:
         shutil.copytree(
             os.path.join(node_v19_wallets_dir, "w1_v19"),
             os.path.join(node_master_wallets_dir, "w1_v19")

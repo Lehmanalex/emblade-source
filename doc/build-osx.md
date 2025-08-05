@@ -43,17 +43,17 @@ from the root of the repository.
 
 **Note**: You only need Berkeley DB if the wallet is enabled (see [*Disable-wallet mode*](/doc/build-osx.md#disable-wallet-mode)).
 
-## Build Blockle Core
+## Build Emblade Core
 
-1. Clone the Blockle Core source code:
+1. Clone the Emblade Core source code:
     ```shell
-    git clone https://github.com/NotRin7/blockle.git
-    cd blockle
+    git clone https://github.com/NotRin7/emblade.git
+    cd emblade
     ```
 
-2.  Build Blockle Core:
+2.  Build Emblade Core:
 
-    Configure and build the headless Blockle Core binaries as well as the GUI (if Qt is found).
+    Configure and build the headless Emblade Core binaries as well as the GUI (if Qt is found).
 
     You can disable the GUI build by passing `--without-gui` to configure.
     ```shell
@@ -73,7 +73,7 @@ from the root of the repository.
     ```
 
 ## `disable-wallet` mode
-When the intention is to run only a P2P node without a wallet, Blockle Core may be
+When the intention is to run only a P2P node without a wallet, Emblade Core may be
 compiled in `disable-wallet` mode with:
 ```shell
 ./configure --disable-wallet
@@ -84,33 +84,33 @@ In this case there is no dependency on Berkeley DB 4.8.
 Mining is also possible in disable-wallet mode using the `getblocktemplate` RPC call.
 
 ## Running
-Blockle Core is now available at `./src/blockled`
+Emblade Core is now available at `./src/embladed`
 
 Before running, you may create an empty configuration file:
 ```shell
-mkdir -p "/Users/${USER}/Library/Application Support/Blockle"
+mkdir -p "/Users/${USER}/Library/Application Support/Emblade"
 
-touch "/Users/${USER}/Library/Application Support/Blockle/blockle.conf"
+touch "/Users/${USER}/Library/Application Support/Emblade/emblade.conf"
 
-chmod 600 "/Users/${USER}/Library/Application Support/Blockle/blockle.conf"
+chmod 600 "/Users/${USER}/Library/Application Support/Emblade/emblade.conf"
 ```
 
-The first time you run blockled, it will start downloading the blockchain. This process could
+The first time you run embladed, it will start downloading the blockchain. This process could
 take many hours, or even days on slower than average systems.
 
 You can monitor the download process by looking at the debug.log file:
 ```shell
-tail -f $HOME/Library/Application\ Support/Blockle/debug.log
+tail -f $HOME/Library/Application\ Support/Emblade/debug.log
 ```
 
 ## Other commands:
 ```shell
-./src/blockled -daemon      # Starts the blockle daemon.
-./src/blockle-cli --help    # Outputs a list of command-line options.
-./src/blockle-cli help      # Outputs a list of RPC commands when the daemon is running.
+./src/embladed -daemon      # Starts the emblade daemon.
+./src/emblade-cli --help    # Outputs a list of command-line options.
+./src/emblade-cli help      # Outputs a list of RPC commands when the daemon is running.
 ```
 
 ## Notes
 * Tested on OS X 10.12 Sierra through macOS 10.15 Catalina on 64-bit Intel
 processors only.
-* Building with downloaded Qt binaries is not officially supported. See the notes in [#7714](https://github.com/blockle/blockle/issues/7714).
+* Building with downloaded Qt binaries is not officially supported. See the notes in [#7714](https://github.com/emblade/emblade/issues/7714).

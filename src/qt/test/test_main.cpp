@@ -1,13 +1,13 @@
-// Copyright (c) 2009-2019 The blockle Core developers
+// Copyright (c) 2009-2019 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/blockle-config.h>
+#include <config/emblade-config.h>
 #endif
 
 #include <interfaces/node.h>
-#include <qt/blockle.h>
+#include <qt/emblade.h>
 #include <qt/test/apptests.h>
 #include <qt/test/rpcnestedtests.h>
 #include <qt/test/uritests.h>
@@ -67,8 +67,8 @@ int main(int argc, char *argv[])
 
     // Don't remove this, it's needed to access
     // QApplication:: and QCoreApplication:: in the tests
-    blockleApplication app(*node);
-    app.setApplicationName("blockle-Qt-test");
+    embladeApplication app(*node);
+    app.setApplicationName("emblade-Qt-test");
 
     AppTests app_tests(app);
     if (QTest::qExec(&app_tests) != 0) {

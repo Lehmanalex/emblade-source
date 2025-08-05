@@ -1,7 +1,7 @@
 Description
 ------------
 
-This directory contains data-driven tests for various aspects of Blockle.
+This directory contains data-driven tests for various aspects of Emblade.
 
 License
 --------

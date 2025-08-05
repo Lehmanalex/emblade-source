@@ -1,11 +1,11 @@
-// Copyright (c) 2011-2019 The blockle Core developers
+// Copyright (c) 2011-2019 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #include <qt/overviewpage.h>
 #include <qt/forms/ui_overviewpage.h>
 
-#include <qt/blockleunits.h>
+#include <qt/embladeunits.h>
 #include <qt/clientmodel.h>
 #include <qt/guiconstants.h>
 #include <qt/guiutil.h>
@@ -28,7 +28,7 @@ class TxViewDelegate : public QAbstractItemDelegate
     Q_OBJECT
 public:
     explicit TxViewDelegate(const PlatformStyle *_platformStyle, QObject *parent=nullptr):
-        QAbstractItemDelegate(parent), unit(blockleUnits::PLM),
+        QAbstractItemDelegate(parent), unit(embladeUnits::PLM),
         platformStyle(_platformStyle)
     {
 
@@ -86,7 +86,7 @@ public:
             foreground = option.palette.color(QPalette::Text);
         }
         painter->setPen(foreground);
-        QString amountText = blockleUnits::formatWithUnit(unit, amount, true, blockleUnits::separatorAlways);
+        QString amountText = embladeUnits::formatWithUnit(unit, amount, true, embladeUnits::separatorAlways);
         if(!confirmed)
         {
             amountText = QString("[") + amountText + QString("]");
@@ -162,19 +162,19 @@ void OverviewPage::setBalance(const interfaces::WalletBalances& balances)
     int unit = walletModel->getOptionsModel()->getDisplayUnit();
     m_balances = balances;
     if (walletModel->wallet().privateKeysDisabled()) {
-        ui->labelBalance->setText(blockleUnits::formatWithUnit(unit, balances.watch_only_balance, false, blockleUnits::separatorAlways));
-        ui->labelUnconfirmed->setText(blockleUnits::formatWithUnit(unit, balances.unconfirmed_watch_only_balance, false, blockleUnits::separatorAlways));
-        ui->labelImmature->setText(blockleUnits::formatWithUnit(unit, balances.immature_watch_only_balance, false, blockleUnits::separatorAlways));
-        ui->labelTotal->setText(blockleUnits::formatWithUnit(unit, balances.watch_only_balance + balances.unconfirmed_watch_only_balance + balances.immature_watch_only_balance, false, blockleUnits::separatorAlways));
+        ui->labelBalance->setText(embladeUnits::formatWithUnit(unit, balances.watch_only_balance, false, embladeUnits::separatorAlways));
+        ui->labelUnconfirmed->setText(embladeUnits::formatWithUnit(unit, balances.unconfirmed_watch_only_balance, false, embladeUnits::separatorAlways));
+        ui->labelImmature->setText(embladeUnits::formatWithUnit(unit, balances.immature_watch_only_balance, false, embladeUnits::separatorAlways));
+        ui->labelTotal->setText(embladeUnits::formatWithUnit(unit, balances.watch_only_balance + balances.unconfirmed_watch_only_balance + balances.immature_watch_only_balance, false, embladeUnits::separatorAlways));
     } else {
-        ui->labelBalance->setText(blockleUnits::formatWithUnit(unit, balances.balance, false, blockleUnits::separatorAlways));
-        ui->labelUnconfirmed->setText(blockleUnits::formatWithUnit(unit, balances.unconfirmed_balance, false, blockleUnits::separatorAlways));
-        ui->labelImmature->setText(blockleUnits::formatWithUnit(unit, balances.immature_balance, false, blockleUnits::separatorAlways));
-        ui->labelTotal->setText(blockleUnits::formatWithUnit(unit, balances.balance + balances.unconfirmed_balance + balances.immature_balance, false, blockleUnits::separatorAlways));
-        ui->labelWatchAvailable->setText(blockleUnits::formatWithUnit(unit, balances.watch_only_balance, false, blockleUnits::separatorAlways));
-        ui->labelWatchPending->setText(blockleUnits::formatWithUnit(unit, balances.unconfirmed_watch_only_balance, false, blockleUnits::separatorAlways));
-        ui->labelWatchImmature->setText(blockleUnits::formatWithUnit(unit, balances.immature_watch_only_balance, false, blockleUnits::separatorAlways));
-        ui->labelWatchTotal->setText(blockleUnits::formatWithUnit(unit, balances.watch_only_balance + balances.unconfirmed_watch_only_balance + balances.immature_watch_only_balance, false, blockleUnits::separatorAlways));
+        ui->labelBalance->setText(embladeUnits::formatWithUnit(unit, balances.balance, false, embladeUnits::separatorAlways));
+        ui->labelUnconfirmed->setText(embladeUnits::formatWithUnit(unit, balances.unconfirmed_balance, false, embladeUnits::separatorAlways));
+        ui->labelImmature->setText(embladeUnits::formatWithUnit(unit, balances.immature_balance, false, embladeUnits::separatorAlways));
+        ui->labelTotal->setText(embladeUnits::formatWithUnit(unit, balances.balance + balances.unconfirmed_balance + balances.immature_balance, false, embladeUnits::separatorAlways));
+        ui->labelWatchAvailable->setText(embladeUnits::formatWithUnit(unit, balances.watch_only_balance, false, embladeUnits::separatorAlways));
+        ui->labelWatchPending->setText(embladeUnits::formatWithUnit(unit, balances.unconfirmed_watch_only_balance, false, embladeUnits::separatorAlways));
+        ui->labelWatchImmature->setText(embladeUnits::formatWithUnit(unit, balances.immature_watch_only_balance, false, embladeUnits::separatorAlways));
+        ui->labelWatchTotal->setText(embladeUnits::formatWithUnit(unit, balances.watch_only_balance + balances.unconfirmed_watch_only_balance + balances.immature_watch_only_balance, false, embladeUnits::separatorAlways));
     }
     // only show immature (newly mined) balance if it's non-zero, so as not to complicate things
     // for the non-mining users

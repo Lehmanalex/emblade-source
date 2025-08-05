@@ -1,4 +1,4 @@
-// Copyright (c) 2011-2019 The blockle Core developers
+// Copyright (c) 2011-2019 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -30,7 +30,7 @@ QString OpenURIDialog::getURI()
 void OpenURIDialog::accept()
 {
     SendCoinsRecipient rcp;
-    if(GUIUtil::parseblockleURI(getURI(), &rcp))
+    if(GUIUtil::parseembladeURI(getURI(), &rcp))
     {
         /* Only accept value URIs */
         QDialog::accept();

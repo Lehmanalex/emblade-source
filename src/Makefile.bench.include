@@ -1,18 +1,18 @@
-# Copyright (c) 2015-2016 The Blockle Core developers
+# Copyright (c) 2015-2016 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-bin_PROGRAMS += bench/bench_blockle
+bin_PROGRAMS += bench/bench_emblade
 BENCH_SRCDIR = bench
-BENCH_BINARY = bench/bench_blockle$(EXEEXT)
+BENCH_BINARY = bench/bench_emblade$(EXEEXT)
 
 RAW_BENCH_FILES = \
   bench/data/block413567.raw
 GENERATED_BENCH_FILES = $(RAW_BENCH_FILES:.raw=.raw.h)
 
-bench_bench_blockle_SOURCES = \
+bench_bench_emblade_SOURCES = \
   $(RAW_BENCH_FILES) \
-  bench/bench_blockle.cpp \
+  bench/bench_emblade.cpp \
   bench/bench.cpp \
   bench/bench.h \
   bench/block_assemble.cpp \
@@ -41,11 +41,11 @@ bench_bench_blockle_SOURCES = \
   bench/poly1305.cpp \
   bench/prevector.cpp
 
-nodist_bench_bench_blockle_SOURCES = $(GENERATED_BENCH_FILES)
+nodist_bench_bench_emblade_SOURCES = $(GENERATED_BENCH_FILES)
 
-bench_bench_blockle_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES) $(EVENT_CFLAGS) $(EVENT_PTHREADS_CFLAGS) -I$(builddir)/bench/
-bench_bench_blockle_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-bench_bench_blockle_LDADD = \
+bench_bench_emblade_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES) $(EVENT_CFLAGS) $(EVENT_PTHREADS_CFLAGS) -I$(builddir)/bench/
+bench_bench_emblade_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+bench_bench_emblade_LDADD = \
   $(LIBPALLADIUM_SERVER) \
   $(LIBPALLADIUM_WALLET) \
   $(LIBPALLADIUM_COMMON) \
@@ -62,16 +62,16 @@ bench_bench_blockle_LDADD = \
   $(EVENT_LIBS)
 
 if ENABLE_ZMQ
-bench_bench_blockle_LDADD += $(LIBPALLADIUM_ZMQ) $(ZMQ_LIBS)
+bench_bench_emblade_LDADD += $(LIBPALLADIUM_ZMQ) $(ZMQ_LIBS)
 endif
 
 if ENABLE_WALLET
-bench_bench_blockle_SOURCES += bench/coin_selection.cpp
-bench_bench_blockle_SOURCES += bench/wallet_balance.cpp
+bench_bench_emblade_SOURCES += bench/coin_selection.cpp
+bench_bench_emblade_SOURCES += bench/wallet_balance.cpp
 endif
 
-bench_bench_blockle_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(MINIUPNPC_LIBS)
-bench_bench_blockle_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
+bench_bench_emblade_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(MINIUPNPC_LIBS)
+bench_bench_emblade_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
 
 CLEAN_PALLADIUM_BENCH = bench/*.gcda bench/*.gcno $(GENERATED_BENCH_FILES)
 
@@ -79,13 +79,13 @@ CLEANFILES += $(CLEAN_PALLADIUM_BENCH)
 
 bench/data.cpp: bench/data/block413567.raw.h
 
-blockle_bench: $(BENCH_BINARY)
+emblade_bench: $(BENCH_BINARY)
 
 bench: $(BENCH_BINARY) FORCE
 	$(BENCH_BINARY)
 
-blockle_bench_clean : FORCE
-	rm -f $(CLEAN_PALLADIUM_BENCH) $(bench_bench_blockle_OBJECTS) $(BENCH_BINARY)
+emblade_bench_clean : FORCE
+	rm -f $(CLEAN_PALLADIUM_BENCH) $(bench_bench_emblade_OBJECTS) $(BENCH_BINARY)
 
 %.raw.h: %.raw
 	@$(MKDIR_P) $(@D)

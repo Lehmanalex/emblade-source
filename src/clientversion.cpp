@@ -1,4 +1,4 @@
-// Copyright (c) 2012-2018 The Blockle Core developers
+// Copyright (c) 2012-2018 The Emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -9,10 +9,10 @@
 
 /**
  * Name of client reported in the 'version' message. Report the same name
- * for both blockled and blockle-qt, to make it harder for attackers to
+ * for both embladed and emblade-qt, to make it harder for attackers to
  * target servers or GUI users specifically.
  */
-const std::string CLIENT_NAME("Blockle");
+const std::string CLIENT_NAME("Emblade");
 
 /**
  * Client version number
@@ -83,7 +83,7 @@ std::string FormatFullVersion()
 }
 
 /**
- * Format the subversion field according to BIP 14 spec (https://github.com/blockle/bips/blob/master/bip-0014.mediawiki)
+ * Format the subversion field according to BIP 14 spec (https://github.com/emblade/bips/blob/master/bip-0014.mediawiki)
  */
 std::string FormatSubVersion(const std::string& name, int nClientVersion, const std::vector<std::string>& comments)
 {

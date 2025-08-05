@@ -1,4 +1,4 @@
-// Copyright (c) 2014-2019 The Blockle Core developers
+// Copyright (c) 2014-2019 The Emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -9,8 +9,8 @@
 #include <string>
 
 /**
- * CBaseChainParams defines the base parameters (shared between blockle-cli and blockled)
- * of a given instance of the Blockle system.
+ * CBaseChainParams defines the base parameters (shared between emblade-cli and embladed)
+ * of a given instance of the Emblade system.
  */
 class CBaseChainParams
 {

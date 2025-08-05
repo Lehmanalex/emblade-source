@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2019 The Blockle Core developers
+// Copyright (c) 2017-2019 The Emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -80,7 +80,7 @@ std::vector<fs::path> ListWalletDir()
                 // as a wallet.
                 paths.emplace_back();
             } else {
-                // Found top-level btree file not called wallet.dat. Current blockle
+                // Found top-level btree file not called wallet.dat. Current emblade
                 // software will never create these files but will allow them to be
                 // opened in a shared database environment for backwards compatibility.
                 // Add it to the list of available wallets.

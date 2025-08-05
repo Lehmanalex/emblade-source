@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2019 The Blockle Core developers
+# Copyright (c) 2014-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test the abandontransaction RPC.
@@ -12,7 +12,7 @@
 """
 from decimal import Decimal
 
-from test_framework.test_framework import BlockleTestFramework
+from test_framework.test_framework import EmbladeTestFramework
 from test_framework.util import (
     assert_equal,
     assert_raises_rpc_error,
@@ -22,7 +22,7 @@ from test_framework.util import (
 )
 
 
-class AbandonConflictTest(BlockleTestFramework):
+class AbandonConflictTest(EmbladeTestFramework):
     def set_test_params(self):
         self.num_nodes = 2
         self.extra_args = [["-minrelaytxfee=0.00001"], []]

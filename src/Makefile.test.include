@@ -1,4 +1,4 @@
-# Copyright (c) 2013-2016 The Blockle Core developers
+# Copyright (c) 2013-2016 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -125,11 +125,11 @@ FUZZ_TARGETS = \
 if ENABLE_FUZZ
 noinst_PROGRAMS += $(FUZZ_TARGETS:=)
 else
-bin_PROGRAMS += test/test_blockle
+bin_PROGRAMS += test/test_emblade
 endif
 
 TEST_SRCDIR = test
-TEST_BINARY=test/test_blockle$(EXEEXT)
+TEST_BINARY=test/test_emblade$(EXEEXT)
 
 JSON_TEST_FILES = \
   test/data/script_tests.json \
@@ -169,7 +169,7 @@ FUZZ_SUITE_LD_COMMON = \
  $(EVENT_LIBS) \
  $(EVENT_PTHREADS_LIBS)
 
-# test_blockle binary #
+# test_emblade binary #
 PALLADIUM_TESTS =\
   test/arith_uint256_tests.cpp \
   test/scriptnum10.h \
@@ -265,22 +265,22 @@ PALLADIUM_TEST_SUITE += \
   wallet/test/init_test_fixture.h
 endif
 
-test_test_blockle_SOURCES = $(PALLADIUM_TEST_SUITE) $(PALLADIUM_TESTS) $(JSON_TEST_FILES) $(RAW_TEST_FILES)
-test_test_blockle_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES) $(TESTDEFS) $(EVENT_CFLAGS)
-test_test_blockle_LDADD = $(LIBTEST_UTIL)
+test_test_emblade_SOURCES = $(PALLADIUM_TEST_SUITE) $(PALLADIUM_TESTS) $(JSON_TEST_FILES) $(RAW_TEST_FILES)
+test_test_emblade_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES) $(TESTDEFS) $(EVENT_CFLAGS)
+test_test_emblade_LDADD = $(LIBTEST_UTIL)
 if ENABLE_WALLET
-test_test_blockle_LDADD += $(LIBPALLADIUM_WALLET)
+test_test_emblade_LDADD += $(LIBPALLADIUM_WALLET)
 endif
 
-test_test_blockle_LDADD += $(LIBPALLADIUM_SERVER) $(LIBPALLADIUM_CLI) $(LIBPALLADIUM_COMMON) $(LIBPALLADIUM_UTIL) $(LIBPALLADIUM_CONSENSUS) $(LIBPALLADIUM_CRYPTO) $(LIBUNIVALUE) \
+test_test_emblade_LDADD += $(LIBPALLADIUM_SERVER) $(LIBPALLADIUM_CLI) $(LIBPALLADIUM_COMMON) $(LIBPALLADIUM_UTIL) $(LIBPALLADIUM_CONSENSUS) $(LIBPALLADIUM_CRYPTO) $(LIBUNIVALUE) \
   $(LIBLEVELDB) $(LIBLEVELDB_SSE42) $(LIBMEMENV) $(BOOST_LIBS) $(BOOST_UNIT_TEST_FRAMEWORK_LIB) $(LIBSECP256K1) $(EVENT_LIBS) $(EVENT_PTHREADS_LIBS)
-test_test_blockle_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+test_test_emblade_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 
-test_test_blockle_LDADD += $(BDB_LIBS) $(MINIUPNPC_LIBS)
-test_test_blockle_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) -static
+test_test_emblade_LDADD += $(BDB_LIBS) $(MINIUPNPC_LIBS)
+test_test_emblade_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) -static
 
 if ENABLE_ZMQ
-test_test_blockle_LDADD += $(LIBPALLADIUM_ZMQ) $(ZMQ_LIBS)
+test_test_emblade_LDADD += $(LIBPALLADIUM_ZMQ) $(ZMQ_LIBS)
 endif
 
 if ENABLE_FUZZ
@@ -1008,7 +1008,7 @@ test_fuzz_uint256_deserialize_SOURCES = test/fuzz/deserialize.cpp
 
 endif # ENABLE_FUZZ
 
-nodist_test_test_blockle_SOURCES = $(GENERATED_TEST_FILES)
+nodist_test_test_emblade_SOURCES = $(GENERATED_TEST_FILES)
 
 $(PALLADIUM_TESTS): $(GENERATED_TEST_FILES)
 
@@ -1017,32 +1017,32 @@ CLEAN_PALLADIUM_TEST = test/*.gcda test/*.gcno $(GENERATED_TEST_FILES) $(PALLADI
 CLEANFILES += $(CLEAN_PALLADIUM_TEST)
 
 if TARGET_WINDOWS
-blockle_test: $(TEST_BINARY)
+emblade_test: $(TEST_BINARY)
 else
 if ENABLE_BENCH
-blockle_test: $(TEST_BINARY) $(BENCH_BINARY)
+emblade_test: $(TEST_BINARY) $(BENCH_BINARY)
 else
-blockle_test: $(TEST_BINARY)
+emblade_test: $(TEST_BINARY)
 endif
 endif
 
-blockle_test_check: $(TEST_BINARY) FORCE
+emblade_test_check: $(TEST_BINARY) FORCE
 	$(MAKE) check-TESTS TESTS=$^
 
-blockle_test_clean : FORCE
-	rm -f $(CLEAN_PALLADIUM_TEST) $(test_test_blockle_OBJECTS) $(TEST_BINARY)
+emblade_test_clean : FORCE
+	rm -f $(CLEAN_PALLADIUM_TEST) $(test_test_emblade_OBJECTS) $(TEST_BINARY)
 
 check-local: $(PALLADIUM_TESTS:.cpp=.cpp.test)
 if BUILD_PALLADIUM_TX
-	@echo "Running test/util/blockle-util-test.py..."
-	$(PYTHON) $(top_builddir)/test/util/blockle-util-test.py
+	@echo "Running test/util/emblade-util-test.py..."
+	$(PYTHON) $(top_builddir)/test/util/emblade-util-test.py
 endif
 	@echo "Running test/util/rpcauth-test.py..."
 	$(PYTHON) $(top_builddir)/test/util/rpcauth-test.py
 if TARGET_WINDOWS
 else
 if ENABLE_BENCH
-	@echo "Running bench/bench_blockle -evals=1 -scaling=0..."
+	@echo "Running bench/bench_emblade -evals=1 -scaling=0..."
 	$(BENCH_BINARY) -evals=1 -scaling=0 > /dev/null
 endif
 endif

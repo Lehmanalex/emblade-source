@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2019 The Blockle Core developers
+# Copyright (c) 2014-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Run regression test suite.
@@ -8,7 +8,7 @@ This module calls down into individual test cases via subprocess. It will
 forward all unrecognized arguments onto the individual test scripts.
 
 For a description of arguments recognized by test scripts, see
-`test/functional/test_framework/test_framework.py:BlockleTestFramework.main`.
+`test/functional/test_framework/test_framework.py:EmbladeTestFramework.main`.
 
 """
 
@@ -111,7 +111,7 @@ BASE_SCRIPTS = [
     'wallet_keypool_topup.py',
     'feature_fee_estimation.py',
     'interface_zmq.py',
-    'interface_blockle_cli.py',
+    'interface_emblade_cli.py',
     'mempool_resurrect.py',
     'wallet_txn_doublespend.py --mineblock',
     'tool_wallet.py',
@@ -290,9 +290,9 @@ def main():
 
     logging.debug("Temporary test directory at %s" % tmpdir)
 
-    enable_blockled = config["components"].getboolean("ENABLE_PALLADIUMD")
+    enable_embladed = config["components"].getboolean("ENABLE_PALLADIUMD")
 
-    if not enable_blockled:
+    if not enable_embladed:
         print("No functional tests to run.")
         print("Rerun ./configure with --with-daemon and then make")
         sys.exit(0)
@@ -373,11 +373,11 @@ def main():
 def run_tests(*, test_list, src_dir, build_dir, tmpdir, jobs=1, enable_coverage=False, args=None, combined_logs_len=0, failfast=False, use_term_control):
     args = args or []
 
-    # Warn if blockled is already running
-    # pidof might fail or return an empty string if blockled is not running
+    # Warn if embladed is already running
+    # pidof might fail or return an empty string if embladed is not running
     try:
-        if subprocess.check_output(["pidof", "blockled"]) not in [b'']:
-            print("%sWARNING!%s There is already a blockled process running on this system. Tests may fail unexpectedly due to resource contention!" % (BOLD[1], BOLD[0]))
+        if subprocess.check_output(["pidof", "embladed"]) not in [b'']:
+            print("%sWARNING!%s There is already a embladed process running on this system. Tests may fail unexpectedly due to resource contention!" % (BOLD[1], BOLD[0]))
     except (OSError, subprocess.SubprocessError):
         pass
 
@@ -640,7 +640,7 @@ class RPCCoverage():
     Coverage calculation works by having each test script subprocess write
     coverage files into a particular directory. These files contain the RPC
     commands invoked during testing, as well as a complete listing of RPC
-    commands per `blockle-cli help` (`rpc_interface.txt`).
+    commands per `emblade-cli help` (`rpc_interface.txt`).
 
     After all tests complete, the commands run are combined and diff'd against
     the complete list to calculate uncovered RPC commands.

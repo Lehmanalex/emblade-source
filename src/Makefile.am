@@ -1,4 +1,4 @@
-# Copyright (c) 2013-2016 The Blockle Core developers
+# Copyright (c) 2013-2016 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -24,37 +24,37 @@ PALLADIUM_INCLUDES=-I$(builddir) $(BDB_CPPFLAGS) $(BOOST_CPPFLAGS) $(LEVELDB_CPP
 PALLADIUM_INCLUDES += -I$(srcdir)/secp256k1/include
 PALLADIUM_INCLUDES += $(UNIVALUE_CFLAGS)
 
-LIBPALLADIUM_SERVER=libblockle_server.a
-LIBPALLADIUM_COMMON=libblockle_common.a
-LIBPALLADIUM_CONSENSUS=libblockle_consensus.a
-LIBPALLADIUM_CLI=libblockle_cli.a
-LIBPALLADIUM_UTIL=libblockle_util.a
-LIBPALLADIUM_CRYPTO_BASE=crypto/libblockle_crypto_base.a
-LIBPALLADIUMQT=qt/libblockleqt.a
+LIBPALLADIUM_SERVER=libemblade_server.a
+LIBPALLADIUM_COMMON=libemblade_common.a
+LIBPALLADIUM_CONSENSUS=libemblade_consensus.a
+LIBPALLADIUM_CLI=libemblade_cli.a
+LIBPALLADIUM_UTIL=libemblade_util.a
+LIBPALLADIUM_CRYPTO_BASE=crypto/libemblade_crypto_base.a
+LIBPALLADIUMQT=qt/libembladeqt.a
 LIBSECP256K1=secp256k1/libsecp256k1.la
 
 if ENABLE_ZMQ
-LIBPALLADIUM_ZMQ=libblockle_zmq.a
+LIBPALLADIUM_ZMQ=libemblade_zmq.a
 endif
 if BUILD_PALLADIUM_LIBS
-LIBPALLADIUMCONSENSUS=libblockleconsensus.la
+LIBPALLADIUMCONSENSUS=libembladeconsensus.la
 endif
 if ENABLE_WALLET
-LIBPALLADIUM_WALLET=libblockle_wallet.a
-LIBPALLADIUM_WALLET_TOOL=libblockle_wallet_tool.a
+LIBPALLADIUM_WALLET=libemblade_wallet.a
+LIBPALLADIUM_WALLET_TOOL=libemblade_wallet_tool.a
 endif
 
 LIBPALLADIUM_CRYPTO= $(LIBPALLADIUM_CRYPTO_BASE)
 if ENABLE_SSE41
-LIBPALLADIUM_CRYPTO_SSE41 = crypto/libblockle_crypto_sse41.a
+LIBPALLADIUM_CRYPTO_SSE41 = crypto/libemblade_crypto_sse41.a
 LIBPALLADIUM_CRYPTO += $(LIBPALLADIUM_CRYPTO_SSE41)
 endif
 if ENABLE_AVX2
-LIBPALLADIUM_CRYPTO_AVX2 = crypto/libblockle_crypto_avx2.a
+LIBPALLADIUM_CRYPTO_AVX2 = crypto/libemblade_crypto_avx2.a
 LIBPALLADIUM_CRYPTO += $(LIBPALLADIUM_CRYPTO_AVX2)
 endif
 if ENABLE_SHANI
-LIBPALLADIUM_CRYPTO_SHANI = crypto/libblockle_crypto_shani.a
+LIBPALLADIUM_CRYPTO_SHANI = crypto/libemblade_crypto_shani.a
 LIBPALLADIUM_CRYPTO += $(LIBPALLADIUM_CRYPTO_SHANI)
 endif
 
@@ -82,23 +82,23 @@ TESTS =
 BENCHMARKS =
 
 if BUILD_PALLADIUMD
-  bin_PROGRAMS += blockled
+  bin_PROGRAMS += embladed
 endif
 
 if BUILD_PALLADIUM_CLI
-  bin_PROGRAMS += blockle-cli
+  bin_PROGRAMS += emblade-cli
 endif
 if BUILD_PALLADIUM_TX
-  bin_PROGRAMS += blockle-tx
+  bin_PROGRAMS += emblade-tx
 endif
 if ENABLE_WALLET
 if BUILD_PALLADIUM_WALLET
-  bin_PROGRAMS += blockle-wallet
+  bin_PROGRAMS += emblade-wallet
 endif
 endif
 
 .PHONY: FORCE check-symbols check-security
-# blockle core #
+# emblade core #
 PALLADIUM_CORE_H = \
   addrdb.h \
   addrman.h \
@@ -260,15 +260,15 @@ obj/build.h: FORCE
 	@$(MKDIR_P) $(builddir)/obj
 	@$(top_srcdir)/share/genbuild.sh "$(abs_top_builddir)/src/obj/build.h" \
 	  "$(abs_top_srcdir)"
-libblockle_util_a-clientversion.$(OBJEXT): obj/build.h
+libemblade_util_a-clientversion.$(OBJEXT): obj/build.h
 
-# server: shared between blockled and blockle-qt
+# server: shared between embladed and emblade-qt
 # Contains code accessing mempool and chain state that is meant to be separated
 # from wallet and gui code (see node/README.md). Shared code should go in
-# libblockle_common or libblockle_util libraries, instead.
-libblockle_server_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES) $(MINIUPNPC_CPPFLAGS) $(EVENT_CFLAGS) $(EVENT_PTHREADS_CFLAGS)
-libblockle_server_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libblockle_server_a_SOURCES = \
+# libemblade_common or libemblade_util libraries, instead.
+libemblade_server_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES) $(MINIUPNPC_CPPFLAGS) $(EVENT_CFLAGS) $(EVENT_PTHREADS_CFLAGS)
+libemblade_server_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libemblade_server_a_SOURCES = \
   addrdb.cpp \
   addrman.cpp \
   banman.cpp \
@@ -319,16 +319,16 @@ libblockle_server_a_SOURCES = \
   $(PALLADIUM_CORE_H)
 
 if ENABLE_WALLET
-libblockle_server_a_SOURCES += wallet/init.cpp
+libemblade_server_a_SOURCES += wallet/init.cpp
 endif
 if !ENABLE_WALLET
-libblockle_server_a_SOURCES += dummywallet.cpp
+libemblade_server_a_SOURCES += dummywallet.cpp
 endif
 
 if ENABLE_ZMQ
-libblockle_zmq_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES) $(ZMQ_CFLAGS)
-libblockle_zmq_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libblockle_zmq_a_SOURCES = \
+libemblade_zmq_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES) $(ZMQ_CFLAGS)
+libemblade_zmq_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libemblade_zmq_a_SOURCES = \
   zmq/zmqabstractnotifier.cpp \
   zmq/zmqnotificationinterface.cpp \
   zmq/zmqpublishnotifier.cpp \
@@ -336,11 +336,11 @@ libblockle_zmq_a_SOURCES = \
 endif
 
 
-# wallet: shared between blockled and blockle-qt, but only linked
+# wallet: shared between embladed and emblade-qt, but only linked
 # when wallet enabled
-libblockle_wallet_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
-libblockle_wallet_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libblockle_wallet_a_SOURCES = \
+libemblade_wallet_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
+libemblade_wallet_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libemblade_wallet_a_SOURCES = \
   interfaces/wallet.cpp \
   wallet/coincontrol.cpp \
   wallet/crypter.cpp \
@@ -357,16 +357,16 @@ libblockle_wallet_a_SOURCES = \
   wallet/coinselection.cpp \
   $(PALLADIUM_CORE_H)
 
-libblockle_wallet_tool_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
-libblockle_wallet_tool_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libblockle_wallet_tool_a_SOURCES = \
+libemblade_wallet_tool_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
+libemblade_wallet_tool_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libemblade_wallet_tool_a_SOURCES = \
   wallet/wallettool.cpp \
   $(PALLADIUM_CORE_H)
 
 # crypto primitives library
-crypto_libblockle_crypto_base_a_CPPFLAGS = $(AM_CPPFLAGS)
-crypto_libblockle_crypto_base_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-crypto_libblockle_crypto_base_a_SOURCES = \
+crypto_libemblade_crypto_base_a_CPPFLAGS = $(AM_CPPFLAGS)
+crypto_libemblade_crypto_base_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+crypto_libemblade_crypto_base_a_SOURCES = \
   crypto/aes.cpp \
   crypto/aes.h \
   crypto/chacha_poly_aead.h \
@@ -394,31 +394,31 @@ crypto_libblockle_crypto_base_a_SOURCES = \
   crypto/siphash.h
 
 if USE_ASM
-crypto_libblockle_crypto_base_a_SOURCES += crypto/sha256_sse4.cpp
+crypto_libemblade_crypto_base_a_SOURCES += crypto/sha256_sse4.cpp
 endif
 
-crypto_libblockle_crypto_sse41_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-crypto_libblockle_crypto_sse41_a_CPPFLAGS = $(AM_CPPFLAGS)
-crypto_libblockle_crypto_sse41_a_CXXFLAGS += $(SSE41_CXXFLAGS)
-crypto_libblockle_crypto_sse41_a_CPPFLAGS += -DENABLE_SSE41
-crypto_libblockle_crypto_sse41_a_SOURCES = crypto/sha256_sse41.cpp
+crypto_libemblade_crypto_sse41_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+crypto_libemblade_crypto_sse41_a_CPPFLAGS = $(AM_CPPFLAGS)
+crypto_libemblade_crypto_sse41_a_CXXFLAGS += $(SSE41_CXXFLAGS)
+crypto_libemblade_crypto_sse41_a_CPPFLAGS += -DENABLE_SSE41
+crypto_libemblade_crypto_sse41_a_SOURCES = crypto/sha256_sse41.cpp
 
-crypto_libblockle_crypto_avx2_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-crypto_libblockle_crypto_avx2_a_CPPFLAGS = $(AM_CPPFLAGS)
-crypto_libblockle_crypto_avx2_a_CXXFLAGS += $(AVX2_CXXFLAGS)
-crypto_libblockle_crypto_avx2_a_CPPFLAGS += -DENABLE_AVX2
-crypto_libblockle_crypto_avx2_a_SOURCES = crypto/sha256_avx2.cpp
+crypto_libemblade_crypto_avx2_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+crypto_libemblade_crypto_avx2_a_CPPFLAGS = $(AM_CPPFLAGS)
+crypto_libemblade_crypto_avx2_a_CXXFLAGS += $(AVX2_CXXFLAGS)
+crypto_libemblade_crypto_avx2_a_CPPFLAGS += -DENABLE_AVX2
+crypto_libemblade_crypto_avx2_a_SOURCES = crypto/sha256_avx2.cpp
 
-crypto_libblockle_crypto_shani_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-crypto_libblockle_crypto_shani_a_CPPFLAGS = $(AM_CPPFLAGS)
-crypto_libblockle_crypto_shani_a_CXXFLAGS += $(SHANI_CXXFLAGS)
-crypto_libblockle_crypto_shani_a_CPPFLAGS += -DENABLE_SHANI
-crypto_libblockle_crypto_shani_a_SOURCES = crypto/sha256_shani.cpp
+crypto_libemblade_crypto_shani_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+crypto_libemblade_crypto_shani_a_CPPFLAGS = $(AM_CPPFLAGS)
+crypto_libemblade_crypto_shani_a_CXXFLAGS += $(SHANI_CXXFLAGS)
+crypto_libemblade_crypto_shani_a_CPPFLAGS += -DENABLE_SHANI
+crypto_libemblade_crypto_shani_a_SOURCES = crypto/sha256_shani.cpp
 
 # consensus: shared between all executables that validate any consensus rules.
-libblockle_consensus_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
-libblockle_consensus_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libblockle_consensus_a_SOURCES = \
+libemblade_consensus_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
+libemblade_consensus_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libemblade_consensus_a_SOURCES = \
   amount.h \
   arith_uint256.cpp \
   arith_uint256.h \
@@ -436,7 +436,7 @@ libblockle_consensus_a_SOURCES = \
   primitives/transaction.h \
   pubkey.cpp \
   pubkey.h \
-  script/blockleconsensus.cpp \
+  script/embladeconsensus.cpp \
   script/interpreter.cpp \
   script/interpreter.h \
   script/script.cpp \
@@ -452,10 +452,10 @@ libblockle_consensus_a_SOURCES = \
   util/strencodings.h \
   version.h
 
-# common: shared between blockled, and blockle-qt and non-server tools
-libblockle_common_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
-libblockle_common_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libblockle_common_a_SOURCES = \
+# common: shared between embladed, and emblade-qt and non-server tools
+libemblade_common_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
+libemblade_common_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libemblade_common_a_SOURCES = \
   base58.cpp \
   bech32.cpp \
   bloom.cpp \
@@ -489,9 +489,9 @@ libblockle_common_a_SOURCES = \
 # util: shared between all executables.
 # This library *must* be included to make sure that the glibc
 # backward-compatibility objects and their sanity checks are linked.
-libblockle_util_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
-libblockle_util_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libblockle_util_a_SOURCES = \
+libemblade_util_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
+libemblade_util_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libemblade_util_a_SOURCES = \
   support/lockedpool.cpp \
   chainparamsbase.cpp \
   clientversion.cpp \
@@ -527,33 +527,33 @@ libblockle_util_a_SOURCES = \
   $(PALLADIUM_CORE_H)
 
 if GLIBC_BACK_COMPAT
-libblockle_util_a_SOURCES += compat/glibc_compat.cpp
+libemblade_util_a_SOURCES += compat/glibc_compat.cpp
 AM_LDFLAGS += $(COMPAT_LDFLAGS)
 endif
 
-# cli: shared between blockle-cli and blockle-qt
-libblockle_cli_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
-libblockle_cli_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libblockle_cli_a_SOURCES = \
+# cli: shared between emblade-cli and emblade-qt
+libemblade_cli_a_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
+libemblade_cli_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libemblade_cli_a_SOURCES = \
   compat/stdin.h \
   compat/stdin.cpp \
   rpc/client.cpp \
   $(PALLADIUM_CORE_H)
 
-nodist_libblockle_util_a_SOURCES = $(srcdir)/obj/build.h
+nodist_libemblade_util_a_SOURCES = $(srcdir)/obj/build.h
 #
 
-# blockled binary #
-blockled_SOURCES = blockled.cpp
-blockled_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
-blockled_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-blockled_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
+# embladed binary #
+embladed_SOURCES = embladed.cpp
+embladed_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
+embladed_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+embladed_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
 
 if TARGET_WINDOWS
-blockled_SOURCES += blockled-res.rc
+embladed_SOURCES += embladed-res.rc
 endif
 
-blockled_LDADD = \
+embladed_LDADD = \
   $(LIBPALLADIUM_SERVER) \
   $(LIBPALLADIUM_WALLET) \
   $(LIBPALLADIUM_COMMON) \
@@ -567,38 +567,38 @@ blockled_LDADD = \
   $(LIBMEMENV) \
   $(LIBSECP256K1)
 
-blockled_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(MINIUPNPC_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS)
+embladed_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(MINIUPNPC_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS)
 
-# blockle-cli binary #
-blockle_cli_SOURCES = blockle-cli.cpp
-blockle_cli_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES) $(EVENT_CFLAGS)
-blockle_cli_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-blockle_cli_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
+# emblade-cli binary #
+emblade_cli_SOURCES = emblade-cli.cpp
+emblade_cli_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES) $(EVENT_CFLAGS)
+emblade_cli_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+emblade_cli_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
 
 if TARGET_WINDOWS
-blockle_cli_SOURCES += blockle-cli-res.rc
+emblade_cli_SOURCES += emblade-cli-res.rc
 endif
 
-blockle_cli_LDADD = \
+emblade_cli_LDADD = \
   $(LIBPALLADIUM_CLI) \
   $(LIBUNIVALUE) \
   $(LIBPALLADIUM_UTIL) \
   $(LIBPALLADIUM_CRYPTO)
 
-blockle_cli_LDADD += $(BOOST_LIBS) $(EVENT_LIBS)
+emblade_cli_LDADD += $(BOOST_LIBS) $(EVENT_LIBS)
 #
 
-# blockle-tx binary #
-blockle_tx_SOURCES = blockle-tx.cpp
-blockle_tx_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
-blockle_tx_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-blockle_tx_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
+# emblade-tx binary #
+emblade_tx_SOURCES = emblade-tx.cpp
+emblade_tx_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
+emblade_tx_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+emblade_tx_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
 
 if TARGET_WINDOWS
-blockle_tx_SOURCES += blockle-tx-res.rc
+emblade_tx_SOURCES += emblade-tx-res.rc
 endif
 
-blockle_tx_LDADD = \
+emblade_tx_LDADD = \
   $(LIBUNIVALUE) \
   $(LIBPALLADIUM_COMMON) \
   $(LIBPALLADIUM_UTIL) \
@@ -606,20 +606,20 @@ blockle_tx_LDADD = \
   $(LIBPALLADIUM_CRYPTO) \
   $(LIBSECP256K1)
 
-blockle_tx_LDADD += $(BOOST_LIBS)
+emblade_tx_LDADD += $(BOOST_LIBS)
 #
 
-# blockle-wallet binary #
-blockle_wallet_SOURCES = blockle-wallet.cpp
-blockle_wallet_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
-blockle_wallet_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-blockle_wallet_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
+# emblade-wallet binary #
+emblade_wallet_SOURCES = emblade-wallet.cpp
+emblade_wallet_CPPFLAGS = $(AM_CPPFLAGS) $(PALLADIUM_INCLUDES)
+emblade_wallet_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+emblade_wallet_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
 
 if TARGET_WINDOWS
-blockle_wallet_SOURCES += blockle-wallet-res.rc
+emblade_wallet_SOURCES += emblade-wallet-res.rc
 endif
 
-blockle_wallet_LDADD = \
+emblade_wallet_LDADD = \
   $(LIBPALLADIUM_WALLET_TOOL) \
   $(LIBPALLADIUM_WALLET) \
   $(LIBPALLADIUM_COMMON) \
@@ -633,22 +633,22 @@ blockle_wallet_LDADD = \
   $(LIBSECP256K1) \
   $(LIBUNIVALUE)
 
-blockle_wallet_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(MINIUPNPC_LIBS) $(ZMQ_LIBS)
+emblade_wallet_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(MINIUPNPC_LIBS) $(ZMQ_LIBS)
 #
 
-# blockleconsensus library #
+# embladeconsensus library #
 if BUILD_PALLADIUM_LIBS
-include_HEADERS = script/blockleconsensus.h
-libblockleconsensus_la_SOURCES = support/cleanse.cpp $(crypto_libblockle_crypto_base_a_SOURCES) $(libblockle_consensus_a_SOURCES)
+include_HEADERS = script/embladeconsensus.h
+libembladeconsensus_la_SOURCES = support/cleanse.cpp $(crypto_libemblade_crypto_base_a_SOURCES) $(libemblade_consensus_a_SOURCES)
 
 if GLIBC_BACK_COMPAT
-  libblockleconsensus_la_SOURCES += compat/glibc_compat.cpp
+  libembladeconsensus_la_SOURCES += compat/glibc_compat.cpp
 endif
 
-libblockleconsensus_la_LDFLAGS = $(AM_LDFLAGS) -no-undefined $(RELDFLAGS)
-libblockleconsensus_la_LIBADD = $(LIBSECP256K1)
-libblockleconsensus_la_CPPFLAGS = $(AM_CPPFLAGS) -I$(builddir)/obj -I$(srcdir)/secp256k1/include -DBUILD_PALLADIUM_INTERNAL
-libblockleconsensus_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libembladeconsensus_la_LDFLAGS = $(AM_LDFLAGS) -no-undefined $(RELDFLAGS)
+libembladeconsensus_la_LIBADD = $(LIBSECP256K1)
+libembladeconsensus_la_CPPFLAGS = $(AM_CPPFLAGS) -I$(builddir)/obj -I$(srcdir)/secp256k1/include -DBUILD_PALLADIUM_INTERNAL
+libembladeconsensus_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 
 endif
 #
@@ -678,12 +678,12 @@ CLEANFILES += obj/build.h
 EXTRA_DIST = $(CTAES_DIST)
 
 
-config/blockle-config.h: config/stamp-h1
+config/emblade-config.h: config/stamp-h1
 	@$(MAKE) -C $(top_builddir) $(subdir)/$(@)
-config/stamp-h1: $(top_srcdir)/$(subdir)/config/blockle-config.h.in $(top_builddir)/config.status
+config/stamp-h1: $(top_srcdir)/$(subdir)/config/emblade-config.h.in $(top_builddir)/config.status
 	$(AM_V_at)$(MAKE) -C $(top_builddir) $(subdir)/$(@)
-$(top_srcdir)/$(subdir)/config/blockle-config.h.in:  $(am__configure_deps)
-	$(AM_V_at)$(MAKE) -C $(top_srcdir) $(subdir)/config/blockle-config.h.in
+$(top_srcdir)/$(subdir)/config/emblade-config.h.in:  $(am__configure_deps)
+	$(AM_V_at)$(MAKE) -C $(top_srcdir) $(subdir)/config/emblade-config.h.in
 
 clean-local:
 	-$(MAKE) -C secp256k1 clean

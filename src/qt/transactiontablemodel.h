@@ -1,11 +1,11 @@
-// Copyright (c) 2011-2018 The blockle Core developers
+// Copyright (c) 2011-2018 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #ifndef PALLADIUM_QT_TRANSACTIONTABLEMODEL_H
 #define PALLADIUM_QT_TRANSACTIONTABLEMODEL_H
 
-#include <qt/blockleunits.h>
+#include <qt/embladeunits.h>
 
 #include <QAbstractTableModel>
 #include <QStringList>
@@ -101,7 +101,7 @@ private:
     QString formatTxDate(const TransactionRecord *wtx) const;
     QString formatTxType(const TransactionRecord *wtx) const;
     QString formatTxToAddress(const TransactionRecord *wtx, bool tooltip) const;
-    QString formatTxAmount(const TransactionRecord *wtx, bool showUnconfirmed=true, blockleUnits::SeparatorStyle separators=blockleUnits::separatorStandard) const;
+    QString formatTxAmount(const TransactionRecord *wtx, bool showUnconfirmed=true, embladeUnits::SeparatorStyle separators=embladeUnits::separatorStandard) const;
     QString formatTooltip(const TransactionRecord *rec) const;
     QVariant txStatusDecoration(const TransactionRecord *wtx) const;
     QVariant txWatchonlyDecoration(const TransactionRecord *wtx) const;

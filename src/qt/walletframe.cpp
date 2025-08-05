@@ -1,11 +1,11 @@
-// Copyright (c) 2011-2020 The blockle Core developers
+// Copyright (c) 2011-2020 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #include <qt/walletframe.h>
 #include <qt/walletmodel.h>
 
-#include <qt/blocklegui.h>
+#include <qt/embladegui.h>
 #include <qt/walletview.h>
 
 #include <cassert>
@@ -13,7 +13,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 
-WalletFrame::WalletFrame(const PlatformStyle *_platformStyle, blockleGUI *_gui) :
+WalletFrame::WalletFrame(const PlatformStyle *_platformStyle, embladeGUI *_gui) :
     QFrame(_gui),
     gui(_gui),
     platformStyle(_platformStyle)
@@ -65,14 +65,14 @@ bool WalletFrame::addWallet(WalletModel *walletModel)
     mapWalletViews[walletModel] = walletView;
 
     connect(walletView, &WalletView::outOfSyncWarningClicked, this, &WalletFrame::outOfSyncWarningClicked);
-    connect(walletView, &WalletView::transactionClicked, gui, &blockleGUI::gotoHistoryPage);
-    connect(walletView, &WalletView::coinsSent, gui, &blockleGUI::gotoHistoryPage);
+    connect(walletView, &WalletView::transactionClicked, gui, &embladeGUI::gotoHistoryPage);
+    connect(walletView, &WalletView::coinsSent, gui, &embladeGUI::gotoHistoryPage);
     connect(walletView, &WalletView::message, [this](const QString& title, const QString& message, unsigned int style) {
         gui->message(title, message, style);
     });
-    connect(walletView, &WalletView::encryptionStatusChanged, gui, &blockleGUI::updateWalletStatus);
-    connect(walletView, &WalletView::incomingTransaction, gui, &blockleGUI::incomingTransaction);
-    connect(walletView, &WalletView::hdEnabledStatusChanged, gui, &blockleGUI::updateWalletStatus);
+    connect(walletView, &WalletView::encryptionStatusChanged, gui, &embladeGUI::updateWalletStatus);
+    connect(walletView, &WalletView::incomingTransaction, gui, &embladeGUI::incomingTransaction);
+    connect(walletView, &WalletView::hdEnabledStatusChanged, gui, &embladeGUI::updateWalletStatus);
 
     return true;
 }

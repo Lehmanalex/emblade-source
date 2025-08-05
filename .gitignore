@@ -1,18 +1,18 @@
 # ====================
-# Blockle Core .gitignore
+# Emblade Core .gitignore
 # ====================
 
 # Binaries and executables
-/src/blockled
-/src/blockle-cli
-/src/blockle-wallet
-/src/bench/bench_blockle
-/src/qt/blockle-qt
-/src/qt/test/test_blockle-qt
+/src/embladed
+/src/emblade-cli
+/src/emblade-wallet
+/src/bench/bench_emblade
+/src/qt/emblade-qt
+/src/qt/test/test_emblade-qt
 
 # Static libraries
 /src/*.a
-/src/libblockle*.a
+/src/libemblade*.a
 
 # Object files and shared libs
 **/*.o

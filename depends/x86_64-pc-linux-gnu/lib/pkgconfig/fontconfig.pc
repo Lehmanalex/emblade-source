@@ -1,4 +1,4 @@
-prefix=/root/blockle/depends/x86_64-pc-linux-gnu
+prefix=/root/emblade/depends/x86_64-pc-linux-gnu
 exec_prefix=${prefix}
 libdir=${exec_prefix}/lib
 includedir=${prefix}/include
@@ -14,5 +14,5 @@ Version: 2.12.1
 Requires:  freetype2
 Requires.private:  expat
 Libs: -L${libdir} -lfontconfig
-Libs.private: -L/root/blockle/depends/x86_64-pc-linux-gnu/lib -lexpat -L/root/blockle/depends/x86_64-pc-linux-gnu/lib -lfreetype  
-Cflags: -I${includedir} -I/root/blockle/depends/x86_64-pc-linux-gnu/include -I/root/blockle/depends/x86_64-pc-linux-gnu/include/freetype2  
+Libs.private: -L/root/emblade/depends/x86_64-pc-linux-gnu/lib -lexpat -L/root/emblade/depends/x86_64-pc-linux-gnu/lib -lfreetype  
+Cflags: -I${includedir} -I/root/emblade/depends/x86_64-pc-linux-gnu/include -I/root/emblade/depends/x86_64-pc-linux-gnu/include/freetype2  

@@ -1,4 +1,4 @@
 Gitian building
 ================
 
-This file was moved to [the Blockle Core documentation repository](https://github.com/blockle-core/docs/blob/master/gitian-building.md) at [https://github.com/blockle-core/docs](https://github.com/blockle-core/docs).
+This file was moved to [the Emblade Core documentation repository](https://github.com/emblade-core/docs/blob/master/gitian-building.md) at [https://github.com/emblade-core/docs](https://github.com/emblade-core/docs).

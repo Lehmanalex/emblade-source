@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# Copyright (c) 2017-2018 The Blockle Core developers
+# Copyright (c) 2017-2018 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test that we don't leak txs to inbound peers that we haven't yet announced to"""
 
 from test_framework.messages import msg_getdata, CInv
 from test_framework.mininode import P2PDataStore
-from test_framework.test_framework import BlockleTestFramework
+from test_framework.test_framework import EmbladeTestFramework
 from test_framework.util import (
     assert_equal,
 )
@@ -17,7 +17,7 @@ class P2PNode(P2PDataStore):
         pass
 
 
-class P2PLeakTxTest(BlockleTestFramework):
+class P2PLeakTxTest(EmbladeTestFramework):
     def set_test_params(self):
         self.num_nodes = 1
 

@@ -1,11 +1,11 @@
-// Copyright (c) 2016-2019 The Blockle Core developers
+// Copyright (c) 2016-2019 The Emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #include <bench/bench.h>
 #include <key.h>
 #if defined(HAVE_CONSENSUS_LIB)
-#include <script/blockleconsensus.h>
+#include <script/embladeconsensus.h>
 #endif
 #include <script/script.h>
 #include <script/standard.h>
@@ -61,7 +61,7 @@ static void VerifyScriptBench(benchmark::State& state)
 #if defined(HAVE_CONSENSUS_LIB)
         CDataStream stream(SER_NETWORK, PROTOCOL_VERSION);
         stream << txSpend;
-        int csuccess = blockleconsensus_verify_script_with_amount(
+        int csuccess = embladeconsensus_verify_script_with_amount(
             txCredit.vout[0].scriptPubKey.data(),
             txCredit.vout[0].scriptPubKey.size(),
             txCredit.vout[0].nValue,

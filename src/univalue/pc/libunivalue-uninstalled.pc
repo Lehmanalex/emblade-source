@@ -1,4 +1,4 @@
-prefix=/root/blockle/depends/x86_64-linux-gnu
+prefix=/root/emblade/depends/x86_64-w64-mingw32
 exec_prefix=${prefix}
 libdir=${exec_prefix}/lib
 includedir=${prefix}/include

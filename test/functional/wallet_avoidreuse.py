@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-# Copyright (c) 2018-2020 The Blockle Core developers
+# Copyright (c) 2018-2020 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test the avoid_reuse and setwalletflag features."""
 
-from test_framework.test_framework import BlockleTestFramework
+from test_framework.test_framework import EmbladeTestFramework
 from test_framework.util import (
     assert_approx,
     assert_equal,
@@ -63,7 +63,7 @@ def assert_balances(node, mine):
     for k,v in mine.items():
         assert_approx(got[k], v, 0.001)
 
-class AvoidReuseTest(BlockleTestFramework):
+class AvoidReuseTest(EmbladeTestFramework):
 
     def set_test_params(self):
         self.setup_clean_chain = False

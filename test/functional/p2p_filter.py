@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2020 The Blockle Core developers
+# Copyright (c) 2020 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """
@@ -18,7 +18,7 @@ from test_framework.mininode import (
     P2PInterface,
     mininode_lock,
 )
-from test_framework.test_framework import BlockleTestFramework
+from test_framework.test_framework import EmbladeTestFramework
 
 
 class FilterNode(P2PInterface):
@@ -50,7 +50,7 @@ class FilterNode(P2PInterface):
         self.tx_received = True
 
 
-class FilterTest(BlockleTestFramework):
+class FilterTest(EmbladeTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = False
         self.num_nodes = 1

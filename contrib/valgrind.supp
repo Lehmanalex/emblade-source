@@ -1,17 +1,17 @@
-# Valgrind suppressions file for Blockle.
+# Valgrind suppressions file for Emblade.
 #
 # Includes known Valgrind warnings in our dependencies that cannot be fixed
 # in-tree.
 #
 # Example use:
-# $ valgrind --suppressions=contrib/valgrind.supp src/test/test_blockle
+# $ valgrind --suppressions=contrib/valgrind.supp src/test/test_emblade
 # $ valgrind --suppressions=contrib/valgrind.supp --leak-check=full \
-#       --show-leak-kinds=all src/test/test_blockle
+#       --show-leak-kinds=all src/test/test_emblade
 #
 # To create suppressions for found issues, use the --gen-suppressions=all option:
 # $ valgrind --suppressions=contrib/valgrind.supp --leak-check=full \
 #       --show-leak-kinds=all --gen-suppressions=all --show-reachable=yes \
-#       --error-limit=no src/test/test_blockle
+#       --error-limit=no src/test/test_emblade
 #
 # Note that suppressions may depend on OS and/or library versions.
 {

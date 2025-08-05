@@ -2,11 +2,11 @@
 
 ## Supported Versions
 
-See our website for versions of Blockle Core that are currently supported with
-security updates: https://blockle-coin.com
+See our website for versions of Emblade Core that are currently supported with
+security updates: https://emblade-coin.com
 
 ## Reporting a Vulnerability
 
-To report security issues send an email to contact@blockle-coin.com.
+To report security issues send an email to contact@emblade-coin.com.
 
 The following keys may be used to communicate sensitive information to developers:

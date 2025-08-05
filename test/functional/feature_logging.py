@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-# Copyright (c) 2017-2019 The Blockle Core developers
+# Copyright (c) 2017-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test debug logging."""
 
 import os
 
-from test_framework.test_framework import BlockleTestFramework
+from test_framework.test_framework import EmbladeTestFramework
 from test_framework.test_node import ErrorMatch
 
 
-class LoggingTest(BlockleTestFramework):
+class LoggingTest(EmbladeTestFramework):
     def set_test_params(self):
         self.num_nodes = 1
         self.setup_clean_chain = True

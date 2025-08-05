@@ -1,44 +1,44 @@
 1.3.0 Release Notes
 ====================
 
-Blockle Core version 1.3.0 is now available from:
+Emblade Core version 1.3.0 is now available from:
 
-  <https://github.com/NotRin7/Blockle/releases/tag/v1.3.0>
+  <https://github.com/NotRin7/Emblade/releases/tag/v1.3.0>
 
 This minor release includes various bug fixes and performance
 improvements, as well as updated translations.
 
 Please report bugs using the issue tracker at GitHub:
 
-  <https://github.com/NotRin7/blockle/issues>
+  <https://github.com/NotRin7/emblade/issues>
 
 To receive security and update notifications, please subscribe to:
 
-  <https://blockle-coin.com/>
+  <https://emblade-coin.com/>
 
 How to Upgrade
 ==============
 
 If you are running an older version, shut it down. Wait until it has completely
 shut down (which might take a few minutes in some cases), then run the
-installer (on Windows) or just copy over `/Applications/Blockle-Qt` (on Mac)
-or `blockled`/`blockle-qt` (on Linux).
+installer (on Windows) or just copy over `/Applications/Emblade-Qt` (on Mac)
+or `embladed`/`emblade-qt` (on Linux).
 
-Upgrading directly from a version of Blockle Core that has reached its EOL is
+Upgrading directly from a version of Emblade Core that has reached its EOL is
 possible, but it might take some time if the data directory needs to be migrated. Old
-wallet versions of Blockle Core are generally supported.
+wallet versions of Emblade Core are generally supported.
 
 Compatibility
 ==============
 
-Blockle Core is supported and extensively tested on operating systems
-using the Linux kernel, macOS 10.12+, and Windows 7 and newer.  Blockle
+Emblade Core is supported and extensively tested on operating systems
+using the Linux kernel, macOS 10.12+, and Windows 7 and newer.  Emblade
 Core should also work on most other Unix-like systems but is not as
-frequently tested on them.  It is not recommended to use Blockle Core on
+frequently tested on them.  It is not recommended to use Emblade Core on
 unsupported systems.
 
-From Blockle Core 0.20.0 onwards, macOS versions earlier than 10.12 are no
-longer supported. Additionally, Blockle Core does not yet change appearance
+From Emblade Core 0.20.0 onwards, macOS versions earlier than 10.12 are no
+longer supported. Additionally, Emblade Core does not yet change appearance
 when macOS "dark mode" is activated.
 
 Known Bugs
@@ -90,7 +90,7 @@ Notification changes
 removed from the mempool because they conflict with a new block. These
 notifications were sent previously before the v0.19 release, but had been
 broken since that release (bug
-[#18325](https://github.com/blockle/blockle/issues/18325)).
+[#18325](https://github.com/emblade/emblade/issues/18325)).
 
 0.20.1 change log
 =================
@@ -145,4 +145,4 @@ Thanks to everyone who directly contributed to this release:
 - Wladimir J. van der Laan
 
 As well as to everyone that helped with translations on
-[Transifex](https://www.transifex.com/blockle/blockle/).
+[Transifex](https://www.transifex.com/emblade/emblade/).

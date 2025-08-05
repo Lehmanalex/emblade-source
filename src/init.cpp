@@ -1,10 +1,10 @@
 // Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2020 The Blockle Core developers
+// Copyright (c) 2009-2020 The Emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/blockle-config.h>
+#include <config/emblade-config.h>
 #endif
 
 #include <init.h>
@@ -103,7 +103,7 @@ static const char* DEFAULT_ASMAP_FILENAME="ip_asn.map";
 /**
  * The PID file facilities.
  */
-static const char* PALLADIUM_PID_FILENAME = "blockled.pid";
+static const char* PALLADIUM_PID_FILENAME = "embladed.pid";
 
 static fs::path GetPidFile()
 {
@@ -579,7 +579,7 @@ void SetupServerArgs()
 
 std::string LicenseInfo()
 {
-    const std::string URL_SOURCE_CODE = "<https://github.com/NotRin7/blockle>";
+    const std::string URL_SOURCE_CODE = "<https://github.com/NotRin7/emblade>";
 
     return CopyrightHolders(strprintf(_("Copyright (C) %i-%i").translated, 2024, COPYRIGHT_YEAR) + " ") + "\n" +
            "Copyright (C) 2009-2024 The Bitcoin Core developers" + "\n" +
@@ -744,7 +744,7 @@ static void ThreadImport(std::vector<fs::path> vImportFiles)
 }
 
 /** Sanity checks
- *  Ensure that Blockle is running in a usable environment with all
+ *  Ensure that Emblade is running in a usable environment with all
  *  necessary library support.
  */
 static bool InitSanityCheck()
@@ -1167,7 +1167,7 @@ bool AppInitParameterInteraction()
 
 static bool LockDataDirectory(bool probeOnly)
 {
-    // Make sure only a single Blockle process is using the data directory.
+    // Make sure only a single Emblade process is using the data directory.
     fs::path datadir = GetDataDir();
     if (!DirIsWritable(datadir)) {
         return InitError(strprintf(_("Cannot write to data directory '%s'; check permissions.").translated, datadir.string()));
@@ -1249,7 +1249,7 @@ bool AppInitMain(NodeContext& node)
 
         FILE* configFile = fopen(GetConfigFile(gArgs.GetArg("-conf", PALLADIUM_CONF_FILENAME)).string().c_str(), "a");
         if (configFile != NULL) {
-            std::string strHeader = "# Blockle(PLM) config file:\n"
+            std::string strHeader = "# Emblade(PLM) config file:\n"
                                     "rpcuser=username\n"
                                     "rpcpassword=password\n"
                                     "server=1\n"
@@ -1265,7 +1265,7 @@ bool AppInitMain(NodeContext& node)
                                     "deprecatedrpc=accounts\n"
                                     "\n"
                                     "# Addnodes:\n"
-                                    "seednode=dnsseed.blockle-coin.store\n"
+                                    "seednode=dnsseed.emblade-coin.store\n"
                                     "addnode=212.132.102.41:23333\n"
                                     "\n";
             fwrite(strHeader.c_str(), std::strlen(strHeader.c_str()), 1, configFile);
@@ -1280,9 +1280,9 @@ bool AppInitMain(NodeContext& node)
     // Warn about relative -datadir path.
     if (gArgs.IsArgSet("-datadir") && !fs::path(gArgs.GetArg("-datadir", "")).is_absolute()) {
         LogPrintf("Warning: relative datadir option '%s' specified, which will be interpreted relative to the " /* Continued */
-                  "current working directory '%s'. This is fragile, because if blockle is started in the future "
+                  "current working directory '%s'. This is fragile, because if emblade is started in the future "
                   "from a different location, it will be unable to locate the current data files. There could "
-                  "also be data loss if blockle is started while in a temporary directory.\n",
+                  "also be data loss if emblade is started while in a temporary directory.\n",
             gArgs.GetArg("-datadir", ""), fs::current_path().string());
     }
 

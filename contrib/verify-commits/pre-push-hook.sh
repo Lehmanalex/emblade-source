@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Copyright (c) 2014-2019 The Blockle Core developers
+# Copyright (c) 2014-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 export LC_ALL=C
-if ! [[ "$2" =~ ^(git@)?(www.)?github.com(:|/)blockle/blockle(.git)?$ ]]; then
+if ! [[ "$2" =~ ^(git@)?(www.)?github.com(:|/)emblade/emblade(.git)?$ ]]; then
     exit 0
 fi
 

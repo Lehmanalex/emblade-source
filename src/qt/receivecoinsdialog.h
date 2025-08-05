@@ -1,4 +1,4 @@
-// Copyright (c) 2011-2018 The blockle Core developers
+// Copyright (c) 2011-2018 The emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -26,7 +26,7 @@ QT_BEGIN_NAMESPACE
 class QModelIndex;
 QT_END_NAMESPACE
 
-/** Dialog for requesting payment of blockles */
+/** Dialog for requesting payment of emblades */
 class ReceiveCoinsDialog : public QDialog
 {
     Q_OBJECT

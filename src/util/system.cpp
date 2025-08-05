@@ -1,5 +1,5 @@
 // Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2020 The Blockle Core developers
+// Copyright (c) 2009-2020 The Emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -71,7 +71,7 @@
 // Application startup time (used for uptime calculation)
 const int64_t nStartupTime = GetTime();
 
-const char * const PALLADIUM_CONF_FILENAME = "blockle.conf";
+const char * const PALLADIUM_CONF_FILENAME = "emblade.conf";
 
 ArgsManager gArgs;
 
@@ -215,7 +215,7 @@ static util::SettingsValue InterpretOption(std::string& section, std::string& ke
  *
  * TODO: Add more meaningful error checks here in the future
  * See "here's how the flags are meant to behave" in
- * https://github.com/blockle/blockle/pull/16097#issuecomment-514627823
+ * https://github.com/emblade/emblade/pull/16097#issuecomment-514627823
  */
 static bool CheckValid(const std::string& key, const util::SettingsValue& val, unsigned int flags, std::string& error)
 {
@@ -288,7 +288,7 @@ bool ArgsManager::ParseParameters(int argc, const char* const argv[], std::strin
         if (key.substr(0, 5) == "-psn_") continue;
 #endif
 
-        if (key == "-") break; //blockle-tx using stdin
+        if (key == "-") break; //emblade-tx using stdin
         std::string val;
         size_t is_index = key.find('=');
         if (is_index != std::string::npos) {
@@ -536,7 +536,7 @@ static std::string FormatException(const std::exception* pex, const char* pszThr
     char pszModule[MAX_PATH] = "";
     GetModuleFileNameA(nullptr, pszModule, sizeof(pszModule));
 #else
-    const char* pszModule = "blockle";
+    const char* pszModule = "emblade";
 #endif
     if (pex)
         return strprintf(
@@ -555,13 +555,13 @@ void PrintExceptionContinue(const std::exception* pex, const char* pszThread)
 
 fs::path GetDefaultDataDir()
 {
-    // Windows < Vista: C:\Documents and Settings\Username\Application Data\Blockle
-    // Windows >= Vista: C:\Users\Username\AppData\Roaming\Blockle
-    // Mac: ~/Library/Application Support/Blockle
-    // Unix: ~/.blockle
+    // Windows < Vista: C:\Documents and Settings\Username\Application Data\Emblade
+    // Windows >= Vista: C:\Users\Username\AppData\Roaming\Emblade
+    // Mac: ~/Library/Application Support/Emblade
+    // Unix: ~/.emblade
 #ifdef WIN32
     // Windows
-    return GetSpecialFolderPath(CSIDL_APPDATA) / "Blockle";
+    return GetSpecialFolderPath(CSIDL_APPDATA) / "Emblade";
 #else
     fs::path pathRet;
     char* pszHome = getenv("HOME");
@@ -571,10 +571,10 @@ fs::path GetDefaultDataDir()
         pathRet = fs::path(pszHome);
 #ifdef MAC_OSX
     // Mac
-    return pathRet / "Library/Application Support/Blockle";
+    return pathRet / "Library/Application Support/Emblade";
 #else
     // Unix
-    return pathRet / ".blockle";
+    return pathRet / ".emblade";
 #endif
 #endif
 }
@@ -1130,9 +1130,9 @@ std::string CopyrightHolders(const std::string& strPrefix)
     const auto copyright_devs = strprintf(_(COPYRIGHT_HOLDERS).translated, COPYRIGHT_HOLDERS_SUBSTITUTION);
     std::string strCopyrightHolders = strPrefix + copyright_devs;
 
-    // Make sure Blockle Core copyright is not removed by accident
-    if (copyright_devs.find("Blockle Core") == std::string::npos) {
-        strCopyrightHolders += "\n" + strPrefix + "The Blockle Core developers";
+    // Make sure Emblade Core copyright is not removed by accident
+    if (copyright_devs.find("Emblade Core") == std::string::npos) {
+        strCopyrightHolders += "\n" + strPrefix + "The Emblade Core developers";
     }
     return strCopyrightHolders;
 }

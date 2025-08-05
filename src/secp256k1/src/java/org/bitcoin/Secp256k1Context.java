@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.blockle;
+package org.emblade;
 
 /**
  * This class holds the context reference used in native methods 

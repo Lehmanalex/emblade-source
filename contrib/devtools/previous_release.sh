@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Copyright (c) 2018-2019 The Blockle Core developers
+# Copyright (c) 2018-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 #
@@ -98,7 +98,7 @@ pushd "$TARGET" || exit 1
           exit 1
         fi
 
-        git clone https://github.com/blockle/blockle "$tag"
+        git clone https://github.com/emblade/emblade "$tag"
         pushd "$tag" || exit 1
         {
           git checkout "$tag"
@@ -120,9 +120,9 @@ pushd "$TARGET" || exit 1
           make
           # Move binaries, so they're in the same place as in the release download:
           mkdir bin
-          mv src/blockled src/blockle-cli src/blockle-tx bin
+          mv src/embladed src/emblade-cli src/emblade-tx bin
           if [ "$FUNCTIONAL_TESTS" -eq "0" ]; then
-            mv src/qt/blockle-qt bin
+            mv src/qt/emblade-qt bin
           fi
         }
         popd || exit 1
@@ -133,18 +133,18 @@ pushd "$TARGET" || exit 1
       else
         mkdir "$tag"
         if [[ "$tag" =~ v(.*)(rc[0-9]+)$ ]]; then
-            BIN_PATH="bin/blockle-core-${BASH_REMATCH[1]}/test.${BASH_REMATCH[2]}"
+            BIN_PATH="bin/emblade-core-${BASH_REMATCH[1]}/test.${BASH_REMATCH[2]}"
         else
-            BIN_PATH="bin/blockle-core-${tag:1}"
+            BIN_PATH="bin/emblade-core-${tag:1}"
         fi
-        URL="https://blockle.org/$BIN_PATH/blockle-${tag:1}-$PLATFORM.tar.gz"
+        URL="https://emblade.org/$BIN_PATH/emblade-${tag:1}-$PLATFORM.tar.gz"
         echo "Fetching: $URL"
         if ! curl -O -f $URL; then
             echo "Download failed."
             exit 1
         fi
-        tar -zxf "blockle-${tag:1}-$PLATFORM.tar.gz" -C "$tag" --strip-components=1 "blockle-${tag:1}"
-        rm "blockle-${tag:1}-$PLATFORM.tar.gz"
+        tar -zxf "emblade-${tag:1}-$PLATFORM.tar.gz" -C "$tag" --strip-components=1 "emblade-${tag:1}"
+        rm "emblade-${tag:1}-$PLATFORM.tar.gz"
       fi
     fi
   done

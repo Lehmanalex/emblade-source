@@ -72,7 +72,7 @@ unsigned int GetNextWorkRequired(const CBlockIndex* pindexLast, const CBlockHead
         return bnPowLimit.GetCompact();
 
     // Activate Dark Gravity Wave at block 29000
-    if (pindexLast->nHeight + 1 >= 29000)
+    if (pindexLast->nHeight + 1 >= 1)
         return DarkGravityWave(pindexLast, pblock, params);
 
     // Pre-fork: hold difficulty at powLimit

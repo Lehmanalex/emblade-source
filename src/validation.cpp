@@ -1,6 +1,6 @@
 // Copyright (c) 2009-2010 Satoshi Nakamoto
 // Copyright (c) 2009-2020 The Bitcoin Core developers
-// Copyright (c) 2024 The Blockle Core developers
+// Copyright (c) 2024 The Emblade Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -53,7 +53,7 @@
 #include <boost/thread.hpp>
 
 #if defined(NDEBUG)
-# error "Blockle cannot be compiled without assertions."
+# error "Emblade cannot be compiled without assertions."
 #endif
 
 #define MICRO 0.000001
@@ -758,7 +758,7 @@ bool MemPoolAccept::PreChecks(ATMPArgs& args, Workspace& ws)
         // being able to broadcast descendants of an unconfirmed transaction
         // to be secure by simply only having two immediately-spendable
         // outputs - one for each counterparty. For more info on the uses for
-        // this, see https://lists.linuxfoundation.org/pipermail/blockle-dev/2018-November/016518.html
+        // this, see https://lists.linuxfoundation.org/pipermail/emblade-dev/2018-November/016518.html
         if (nSize >  EXTRA_DESCENDANT_TX_SIZE_LIMIT ||
                 !m_pool.CalculateMemPoolAncestors(*entry, setAncestors, 2, m_limit_ancestor_size, m_limit_descendants + 1, m_limit_descendant_size + EXTRA_DESCENDANT_TX_SIZE_LIMIT, dummy_err_string)) {
             return state.Invalid(TxValidationResult::TX_MEMPOOL_POLICY, "too-long-mempool-chain", errString);
@@ -1227,10 +1227,10 @@ CAmount GetBlockSubsidy(int nHeight, const Consensus::Params& consensusParams)
     
     CAmount nSubsidy;
     if(nHeight == 1){
-        nSubsidy = 20000000 * COIN;
+        nSubsidy = 20000 * COIN;
     }
     else {
-        nSubsidy = 1000 * COIN; 
+        nSubsidy = 1 * COIN; 
     }
     
     // Subsidy is cut in half every 210,000 blocks which will occur approximately every 4 years.

@@ -1,7 +1,7 @@
-prefix=/root/blockle/depends/x86_64-pc-linux-gnu
+prefix=/root/emblade/depends/x86_64-pc-linux-gnu
 exec_prefix=${prefix}
 libdir=${exec_prefix}/lib
-includedir=/root/blockle/depends/x86_64-pc-linux-gnu/include/xcb-shared
+includedir=/root/emblade/depends/x86_64-pc-linux-gnu/include/xcb-shared
 xcbproto_version=1.10
 
 Name: XCB

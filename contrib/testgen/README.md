@@ -1,6 +1,6 @@
 ### TestGen ###
 
-Utilities to generate test vectors for the data-driven Blockle tests.
+Utilities to generate test vectors for the data-driven Emblade tests.
 
 Usage:
 

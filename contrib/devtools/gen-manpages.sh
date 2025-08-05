@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2016-2019 The Blockle Core developers
+# Copyright (c) 2016-2019 The Emblade Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -10,11 +10,11 @@ BUILDDIR=${BUILDDIR:-$TOPDIR}
 BINDIR=${BINDIR:-$BUILDDIR/src}
 MANDIR=${MANDIR:-$TOPDIR/doc/man}
 
-PALLADIUMD=${PALLADIUMD:-$BINDIR/blockled}
-PALLADIUMCLI=${PALLADIUMCLI:-$BINDIR/blockle-cli}
-PALLADIUMTX=${PALLADIUMTX:-$BINDIR/blockle-tx}
-WALLET_TOOL=${WALLET_TOOL:-$BINDIR/blockle-wallet}
-PALLADIUMQT=${PALLADIUMQT:-$BINDIR/qt/blockle-qt}
+PALLADIUMD=${PALLADIUMD:-$BINDIR/embladed}
+PALLADIUMCLI=${PALLADIUMCLI:-$BINDIR/emblade-cli}
+PALLADIUMTX=${PALLADIUMTX:-$BINDIR/emblade-tx}
+WALLET_TOOL=${WALLET_TOOL:-$BINDIR/emblade-wallet}
+PALLADIUMQT=${PALLADIUMQT:-$BINDIR/qt/emblade-qt}
 
 [ ! -x $PALLADIUMD ] && echo "$PALLADIUMD not found or not executable." && exit 1
 
@@ -22,8 +22,8 @@ PALLADIUMQT=${PALLADIUMQT:-$BINDIR/qt/blockle-qt}
 read -r -a PLMVER <<< "$($PALLADIUMCLI --version | head -n1 | awk -F'[ -]' '{ print $6, $7 }')"
 
 # Create a footer file with copyright content.
-# This gets autodetected fine for blockled if --version-string is not set,
-# but has different outcomes for blockle-qt and blockle-cli.
+# This gets autodetected fine for embladed if --version-string is not set,
+# but has different outcomes for emblade-qt and emblade-cli.
 echo "[COPYRIGHT]" > footer.h2m
 $PALLADIUMD --version | sed -n '1!p' >> footer.h2m
 

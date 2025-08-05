@@ -1,0 +1,33 @@
+# /etc/conf.d/embladed: config file for /etc/init.d/embladed
+
+# Config file location
+#PALLADIUMD_CONFIGFILE="/etc/emblade/emblade.conf"
+
+# What directory to write pidfile to?  (created and owned by $PALLADIUMD_USER)
+#PALLADIUMD_PIDDIR="/var/run/embladed"
+
+# What filename to give the pidfile
+#PALLADIUMD_PIDFILE="${PALLADIUMD_PIDDIR}/embladed.pid"
+
+# Where to write embladed data (be mindful that the blockchain is large)
+#PALLADIUMD_DATADIR="/var/lib/embladed"
+
+# User and group to own embladed process
+#PALLADIUMD_USER="emblade"
+#PALLADIUMD_GROUP="emblade"
+
+# Path to embladed executable
+#PALLADIUMD_BIN="/usr/bin/embladed"
+
+# Nice value to run embladed under
+#PALLADIUMD_NICE=0
+
+# Additional options (avoid -conf and -datadir, use flags above)
+#PALLADIUMD_OPTS=""
+
+# The timeout in seconds OpenRC will wait for embladed to terminate
+# after a SIGTERM has been raised.
+# Note that this will be mapped as argument to start-stop-daemon's
+# '--retry' option, which means you can specify a retry schedule
+# here. For more information see man 8 start-stop-daemon.
+PALLADIUMD_SIGTERM_TIMEOUT=600

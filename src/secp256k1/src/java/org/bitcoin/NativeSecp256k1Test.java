@@ -1,10 +1,10 @@
-package org.blockle;
+package org.emblade;
 
 import com.google.common.io.BaseEncoding;
 import java.util.Arrays;
 import java.math.BigInteger;
 import javax.xml.bind.DatatypeConverter;
-import static org.blockle.NativeSecp256k1Util.*;
+import static org.emblade.NativeSecp256k1Util.*;
 
 /**
  * This class holds test cases defined for testing this library.
